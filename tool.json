@@ -1,16 +1,20 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "oceanobservatory",
+  "title": "Ocean Observatory",
+  "description": "Explore Ocean Networks Canada instrument deployments and public sensor data.",
+  "category": "explorers",
+  "tags": [
+    "ocean",
+    "sensors",
+    "Saanich Inlet"
+  ],
+  "icon": "map",
+  "url": "/oceanobservatory/",
+  "source": "https://github.com/jsdyer/oceanobservatory",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Ocean Networks Canada public ERDDAP deployment series provide corrected dissolved oxygen and water temperature observations."
   }
 }
