@@ -50,7 +50,7 @@ def measurement(raw, low, high):
 
 def parse_rows(raw, start, end, minutes, temperature):
     reader = csv.reader(io.StringIO(raw), strict=True)
-    fields = ["time", "oxygen_corrected"] + (["temperature"] if temperature else [])
+    fields = ["time", "oxygen_corrected"] + ([temperature] if temperature else [])
     units = ["UTC", "ml/l"] + (["K"] if temperature else [])
     if next(reader, None) != fields or next(reader, None) != units:
         raise ValueError("Unexpected source columns or units")
@@ -94,12 +94,12 @@ def capture(key, start, end, minutes, fetch=download):
     if (not re.fullmatch(r"10\.34943/[a-f0-9-]{36}", doi) or field("geospatial_vertical_units") != "m"
             or field("geospatial_vertical_positive") != "down" or attrs["oxygen_corrected", "units"] != "ml/l"):
         raise ValueError("Check citation, depth and oxygen units")
-    temperature = ("temperature", "units") in attrs
-    if temperature and attrs["temperature", "units"] != "K":
+    temperature = next((name for name in ("temperature", "Temperature") if (name, "units") in attrs), None)
+    if temperature and attrs[temperature, "units"] != "K":
         raise ValueError("Unexpected temperature units")
     address = ERDDAP + "tabledap/" + dataset
     until = date.fromisoformat(end) + timedelta(days=1)
-    fields = "time,oxygen_corrected" + (",temperature" if temperature else "")
+    fields = "time,oxygen_corrected" + ("," + temperature if temperature else "")
     query = f"{fields}&time>={start}T00:00:00Z&time<{until}T00:00:00Z"
     raw_url = address + ".csv?" + quote(query, safe=",=&")
     rows, count = parse_rows(fetch(raw_url), start, end, minutes, temperature)
@@ -124,7 +124,8 @@ def main():
         if previous["doi"] != current["doi"] or previous["depth"] != current["depth"]:
             raise ValueError("Deployment identity changed")
         readings = dict(current["rows"])
-        if any(readings.get(when) != values for when, values in previous["rows"]):
+        if (current["columns"][:len(previous["columns"])] != previous["columns"] or
+                any(readings.get(when, [])[:len(values)] != values for when, values in previous["rows"])):
             raise ValueError("Review changed or missing historical data before replacing this edition")
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(document, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
