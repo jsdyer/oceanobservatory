@@ -14,3 +14,19 @@ test("preserves hour endings and raw observation columns", () => {
   assert.equal(chartTime("2026-11-28T09:12"), Date.parse("2026-11-28T09:12:00Z"));
   assert.match(csv([["2026-11-28 HE 24", [0]]], ["Load (MW)"]), /"2026-11-28 HE 24","0"$/);
 });
+
+import { comparison, readings } from "../web/model.mjs";
+
+test("Celsius keeps missing readings absent and preserves the source Kelvin column", () => {
+  const rows = [["a", [0,273.15]], ["b", [2,null]], ["c", [3,271.15]]];
+  assert.deepEqual(readings(rows, "celsius").map(r => r[1][1]), [0,null,-2]);
+  assert.equal(rows[0][1][1], 273.15);
+});
+
+test("shared dates compare only available oxygen and order deployments by depth", () => {
+  const series = [89,9,50].map(depth => ({depth, rows: [["2026-01-01", [depth === 50 ? null : 0]], ["2026-01-02", [3]]]}));
+  const rows = comparison(series,"2026-01-01");
+  assert.deepEqual(rows.map(r => r.item.depth), [9,89]);
+  assert.equal(rows[0].stats.max, 0);
+  assert.equal(comparison(series,"").length, 3);
+});

@@ -1,96 +1,146 @@
-import { chartTime, csv, dayRows, extent } from "./model.mjs";
+import { chartTime, comparison, csv, dayRows, extent, readings } from "./model.mjs";
 
 const $ = id => document.getElementById(id);
 const number = new Intl.NumberFormat("en-CA", { maximumFractionDigits: 4 });
-const dataset = $("series");
-const metric = $("metric");
-const date = $("date");
-let documentData;
-let current;
-let selected;
+const fmt = value => number.format(value);
+const dataset = $("series"), metric = $("metric"), date = $("date"), compare = $("compare");
+let series, current, selected;
 const preset = new URL(location.href).searchParams;
+const dates = item => [...new Set(item.rows.map(([when]) => when.slice(0,10)))];
+const span = item => [...new Set([dates(item)[0], dates(item).at(-1)])].join(" to ");
 
-function replaceOptions(select, options, value) {
-  select.replaceChildren(...options.map(([key, title]) => new Option(title, key)));
-  if (options.some(([key]) => key === value)) select.value = value;
+function options(select, list, value) {
+  select.replaceChildren(...list.map(([key, title]) => new Option(title, key)));
+  if (list.some(([key]) => key === value)) select.value = value;
 }
 
-function chart(rows, column, stats) {
+function comparisonView() {
+  const rows = comparison(series, compare.value);
+  const limit = Math.ceil(Math.max(...rows.map(row => row.stats.max), 1));
+  $("scale").textContent = `Each bar spans the lowest to highest saved oxygen reading on a common scale from 0 to ${limit} mL/L. Select a site to inspect its readings.`;
+  $("sites").replaceChildren(...rows.map(({item, stats}) => {
+    const link = document.createElement("a");
+    link.href = `?series=${item.id}&date=${compare.value}&compare=${compare.value}#inspect`;
+    const label = document.createElement("span");
+    label.textContent = item.name;
+    const detail = document.createElement("small");
+    detail.textContent = `${fmt(item.depth)} m deep · ${compare.value || span(item)}`;
+    label.append(detail);
+    const track = document.createElement("span");
+    track.className = "track";
+    const bar = document.createElement("span");
+    bar.style.left = 100 * stats.min / limit + "%";
+    bar.style.width = 100 * (stats.max - stats.min) / limit + "%";
+    track.append(bar);
+    const range = document.createElement("span");
+    range.textContent = `${fmt(stats.min)}–${fmt(stats.max)} mL/L`;
+    link.append(label, track, range);
+    return link;
+  }));
+}
+
+function chart() {
+  if (!current) return;
+  const column = metric.value === "0" ? 0 : 1;
+  const rows = readings(selected, metric.value);
+  const stats = extent(rows, column);
+  const title = metric.selectedOptions[0].text;
   const canvas = $("plot");
-  const ctx = canvas.getContext("2d");
-  const [w, h] = [canvas.width, canvas.height];
-  ctx.clearRect(0, 0, w, h);
+  canvas.hidden = !stats;
+  $("caption").textContent = stats
+    ? `${title} · ${fmt(stats.count)} of ${fmt(rows.length)} saved rows · ${fmt(stats.min)} to ${fmt(stats.max)}`
+    : "No reported measurements in the selected window.";
+  canvas.setAttribute("aria-label", $("caption").textContent);
   if (!stats) return;
-  const first = chartTime(rows[0][0]);
-  const last = chartTime(rows.at(-1)[0]);
-  const margin = 14;
+  const w = canvas.clientWidth, h = canvas.clientHeight, ratio = window.devicePixelRatio || 1;
+  canvas.width = w * ratio;
+  canvas.height = h * ratio;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(ratio, ratio);
+  const first = chartTime(rows[0][0]), last = chartTime(rows.at(-1)[0]);
   const range = stats.max - stats.min;
-  const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
-  ctx.fillStyle = ink;
-  ctx.globalAlpha = 0.22;
-  for (let i = 0; i <= 4; i++) ctx.fillRect(margin, margin + i * (h - margin * 2) / 4, w - margin * 2, 1);
-  ctx.globalAlpha = 1;
-  for (const [when, readings] of rows) {
-    const value = readings[column];
-    const time = chartTime(when);
-    if (!Number.isFinite(value) || !Number.isFinite(time)) continue;
-    const x = margin + (last === first ? 0.5 : (time - first) / (last - first)) * (w - margin * 2);
-    const y = h - margin - (range ? (value - stats.min) / range : 0.5) * (h - margin * 2);
+  ctx.font = "12px system-ui";
+  ctx.fillStyle = getComputedStyle(canvas).color;
+  ctx.textAlign = "right";
+  for (let i = 0; i <= 4; i++) {
+    const y = 15 + i * (h - 48) / 4;
+    if (!range && i !== 2) continue;
+    ctx.fillText(fmt(stats.max - range * i / 4), 61, y + 4);
+    ctx.globalAlpha = 0.2;
+    ctx.fillRect(68, y, w - 80, 1);
+    ctx.globalAlpha = 1;
+  }
+  const label = when => first === last || rows[0][0].slice(0,10) === rows.at(-1)[0].slice(0,10)
+    ? when.slice(11,19) : when.slice(0,10);
+  if (last !== first) ctx.fillText(label(rows.at(-1)[0]), w - 6, h - 8);
+  ctx.textAlign = "left";
+  ctx.fillText(label(rows[0][0]), 60, h - 8);
+  ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--sea").trim();
+  for (const [when, values] of rows) {
+    if (!Number.isFinite(values[column])) continue;
+    const x = 68 + (last === first ? .5 : (chartTime(when) - first) / (last - first)) * (w - 80);
+    const y = 15 + (range ? (stats.max - values[column]) / range : .5) * (h - 48);
     ctx.beginPath();
-    ctx.arc(x, y, 2.8, 0, 2 * Math.PI);
+    ctx.arc(x, y, 2.1, 0, 2 * Math.PI);
     ctx.fill();
   }
 }
 
-function show() {
-  if (!current) return;
-  const column = Number(metric.value);
+function show(update = true) {
   selected = dayRows(current, date.value);
-  const stats = extent(selected, column);
-  const title = current.columns[column];
-  const caption = $("caption");
-  caption.textContent = stats ? `${title} · ${number.format(stats.count)} measurements · ${number.format(stats.min)} to ${number.format(stats.max)}` : "No reported measurements in the selected window.";
-  $("range").textContent = selected.length ? `${selected[0][0]} to ${selected.at(-1)[0]}` : "";
-  $("plot").setAttribute("aria-label", caption.textContent);
-  $("plot").hidden = !stats;
-  chart(selected, column, stats);
-
+  $("range").textContent = `UTC · ${selected[0][0]} to ${selected.at(-1)[0]}. Each dot is one saved reading. Gaps are left open.`;
+  chart();
   const table = $("table");
   table.replaceChildren();
   const header = table.createTHead().insertRow();
-  for (const title of ["Observation", ...current.columns]) {
+  const celsius = readings(selected, "celsius");
+  const columns = ["Observation (UTC)", ...current.columns];
+  if (current.columns.length > 1) columns.push("Derived temperature (°C)");
+  for (const title of columns) {
     const cell = document.createElement("th");
     cell.scope = "col";
     cell.textContent = title;
     header.append(cell);
   }
   const body = table.createTBody();
-  for (const [when, values] of selected.slice(-48).reverse()) {
+  for (let i = selected.length - 1; i >= 0; i--) {
+    const [when, values] = selected[i];
     const row = body.insertRow();
     row.insertCell().textContent = when;
-    for (const value of values) row.insertCell().textContent = Number.isFinite(value) ? number.format(value) : "Unreported";
+    for (const value of values.length === 1 ? values : [...values, celsius[i][1]]) {
+      row.insertCell().textContent = Number.isFinite(value) ? fmt(value) : "Unreported";
+    }
   }
-  $("row-count").textContent = selected.length > 48 ? "Showing the last 48 observations. The CSV includes the complete selection." : "";
-  $("export").disabled = !selected.length;
+  $("export").disabled = false;
+  const query = new URLSearchParams({series: current.id, date: date.value, metric: metric.value, compare: compare.value});
+  $("share").href = "?" + query + "#inspect";
+  if (update) history.replaceState(null, "", "?" + query + location.hash);
 }
 
-function changeSeries(presetDate = "") {
-  current = documentData.series.find(item => item.id === dataset.value);
-  if (!current) return;
-  replaceOptions(metric, current.columns.map((title, index) => [String(index), title]));
-  const days = [...new Set(current.rows.map(([when]) => when.slice(0, 10)))].reverse();
-  replaceOptions(date, [["", "All captured dates"], ...days.map(day => [day, day])], presetDate);
-  $("context").textContent = current.note;
+function changeSeries(day = "", preferred = metric.value, update = true) {
+  current = series.find(item => item.id === dataset.value);
+  const metrics = [["0", current.columns[0]]];
+  const hasTemp = extent(current.rows, 1);
+  if (hasTemp) metrics.push(["celsius", "Water temperature (°C)"], ["1", current.columns[1]]);
+  options(metric, metrics, preferred);
+  options(date, [["", "All saved dates"], ...dates(current).reverse().map(day => [day, day])], day);
+  $("context").textContent = `${current.name} · ${fmt(current.depth)} m deep · ${current.instrument} · ${current.latitude}°, ${current.longitude}° (latitude, longitude).`;
+  $("method").textContent = (current.minutes
+    ? `Saved the first row in each occupied ${current.minutes}-minute UTC interval (${fmt(current.rows.length)} of ${fmt(current.sourceRows)} source rows). Brief peaks can be missed.`
+    : `Saved all ${fmt(current.sourceRows)} rows returned by ONC. Dates without readings are omitted.`)
+    + (hasTemp ? " Celsius equals kelvin minus 273.15." : " This sample has no reported temperature.");
   $("source").href = current.source;
-  $("source").textContent = `${current.publisher} source data`;
-  const doi = $("doi");
-  doi.hidden = !current.doi;
-  if (current.doi) doi.href = "https://doi.org/" + current.doi;
-  show();
+  $("raw").href = current.raw;
+  $("raw").textContent = `Original ONC CSV (${fmt(current.sourceRows)} rows at capture)`;
+  $("doi").href = "https://doi.org/" + current.doi;
+  show(update);
 }
 
 for (const node of [date, metric]) node.addEventListener("change", show);
+compare.addEventListener("change", () => { comparisonView(); show(); });
 dataset.addEventListener("change", () => changeSeries());
+window.addEventListener("resize", chart);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", chart);
 $("export").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([csv(selected, current.columns)], { type: "text/csv" }));
   const link = document.createElement("a");
@@ -102,10 +152,17 @@ $("export").addEventListener("click", () => {
 try {
   const result = await fetch(new URL("data/series.json", import.meta.url));
   if (!result.ok) throw new Error("The saved observations could not be loaded.");
-  documentData = await result.json();
-  replaceOptions(dataset, documentData.series.map(item => [item.id, item.name]), preset.get("series"));
-  $("retrieved").textContent = `Source snapshot retrieved ${documentData.captured.slice(0, 10)} UTC.`;
-  changeSeries(preset.get("date"));
+  const data = await result.json();
+  series = data.series;
+  const days = [...new Set(series.flatMap(dates))].sort().reverse();
+  const shared = days.filter(day => comparison(series, day).length > 1);
+  options(compare, [["", "All historical windows"], ...shared.map(day => [day, day + " UTC"])],
+    preset.get("compare") ?? "");
+  options(dataset, series.map(item => [item.id, `${item.name} · ${item.depth} m · ${span(item)}`]), preset.get("series"));
+  $("retrieved").textContent = `${series.length} historical deployments · Ocean Networks Canada data retrieved ${data.captured.slice(0, 10)} UTC.`;
+  comparisonView();
+  changeSeries(preset.get("date"), preset.get("metric"), false);
+  if (location.hash === "#inspect" || (!location.hash && preset.has("series"))) $("inspect").scrollIntoView();
 } catch (error) {
   $("retrieved").textContent = error.message;
 }

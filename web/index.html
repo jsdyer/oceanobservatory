@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>Saanich Inlet Oxygen and Temperature Records · CoolCode</title>
+  <title>Canadian Ocean Oxygen and Temperature Records · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
@@ -13,31 +13,42 @@
   <a class="skip" href="#main">Skip to content</a>
   <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">{{TITLE}} source &amp; instructions ↗</a></header>
   <main id="main">
-    <h1>Saanich Inlet oxygen and temperature observations</h1>
+    <h1>Ocean Observatory</h1>
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
-    <p><a href="./records/">Browse Saanich Inlet sensor deployment summaries</a></p>
+    <p id="retrieved" role="status">Loading the published observations…</p>
+    <p><a href="#inspect">Jump to the sensor chart and downloads</a> · <a href="./records/">Daily summaries</a></p>
     <section>
+      <h2>How much oxygen did each sensor record?</h2>
+      <p>Sites run from shallow to deep. They cover different places and dates, so depth alone cannot explain the differences. Choose a shared date to narrow the comparison. Most sites show one reading per occupied five-minute interval, so brief peaks can be missed.</p>
+      <label for="compare">Compare saved samples</label>
+      <select id="compare"></select>
+      <p id="scale"></p>
+      <nav id="sites" aria-label="Inspect a deployment by oxygen range"></nav>
+
+    </section>
+    <section id="inspect">
       <h2>Inspect a sensor deployment</h2>
       <form id="calculator" class="panels">
         <div><label for="series">Deployment</label><select id="series"></select></div>
         <div><label for="metric">Measurement</label><select id="metric"></select></div>
         <div><label for="date">Observation date</label><select id="date"></select></div>
       </form>
-      <p id="context">Public Ocean Networks Canada sensor observations at Saanich Inlet Sill and Patricia Bay.</p>
-      <p id="retrieved" role="status">Loading the published observations…</p>
+      <p id="context"></p>
+      <p id="method"></p>
       <figure>
         <figcaption id="caption"></figcaption>
         <canvas id="plot" width="1000" height="255" role="img" hidden></canvas>
         <p id="range"></p>
       </figure>
-      <p><a id="source" href="https://dap.oceannetworks.ca/erddap/tabledap/scalar_1214149.html">Open publisher’s data</a> <a id="doi" hidden>Dataset citation</a></p>
-      <div class="table-scroll"><table id="table"></table></div>
-      <p id="row-count"></p>
-      <div class="actions"><button type="button" id="export" disabled>Download observations as CSV</button></div>
+      <p><a id="source" href="https://dap.oceannetworks.ca/erddap/tabledap/scalar_1214149.html">Open publisher’s data</a> · <a id="doi">Dataset citation</a> · <a id="raw">Original ONC CSV</a></p>
+
+      <div class="actions"><button type="button" id="export" disabled>Download saved rows in source units</button><a id="share">Link to this selection</a></div>
+      <h3>Saved readings, newest first</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Saved readings"><table id="table"></table></div>
     </section>
     <!-- common-use-links -->
-    <aside aria-label="Coverage">Observations are selected historical deployment windows. The ERDDAP source provides the original readings, units and metadata. This capture omits quality flags because these ERDDAP files do not expose them.</aside>
+    <aside aria-label="Coverage">Observations are selected historical deployment windows. The ERDDAP source provides the original readings, units and metadata. Individual quality flags are unavailable in these exports. Corrected readings may still contain instrument errors. Filters run in your browser. Source and citation links open external sites. See the <a href="https://www.oceannetworks.ca/data/data-policy/">ONC data policy</a>.</aside>
   </main>
   <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
 </body>

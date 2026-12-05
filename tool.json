@@ -1,12 +1,17 @@
 {
   "id": "oceanobservatory",
   "title": "Ocean Observatory",
-  "description": "Explore Ocean Networks Canada instrument deployments and public sensor data.",
+  "description": "Compare historical dissolved oxygen readings across Canadian waters and inspect water temperature where the sensor reports it.",
   "category": "explorers",
   "tags": [
     "ocean",
     "sensors",
-    "Saanich Inlet"
+    "Saanich Inlet",
+    "oxygen",
+    "temperature",
+    "Arctic",
+    "Pacific",
+    "Atlantic"
   ],
   "icon": "map",
   "url": "/oceanobservatory/",
@@ -15,6 +20,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Ocean Networks Canada public ERDDAP deployment series provide corrected dissolved oxygen and water temperature observations."
+    "detail": "Historical Ocean Networks Canada ERDDAP samples include corrected oxygen, available water temperatures and deployment citations."
   }
 }

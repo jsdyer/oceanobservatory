@@ -44,6 +44,19 @@ def exercise(page):
     page.select_option("#metric", "1")
     assert "Water temperature" in page.locator("#caption").inner_text()
     assert "doi.org" in page.locator("#doi").get_attribute("href")
+    page.select_option("#metric", "celsius")
+    assert "°C" in page.locator("#caption").inner_text()
+    page.select_option("#compare", "2026-10-01")
+    assert page.locator("#sites a").count() >= 8
+    page.get_by_role("link", name="Conception Bay", exact=False).first.click()
+    page.locator("#context").filter(has_text="Conception Bay").wait_for()
+    assert "no reported temperature" in page.locator("#method").inner_text()
+    assert page.locator("#metric option").count() == 1
+    assert "scalar_1218309.csv" in page.locator("#raw").get_attribute("href")
+    assert "series=scalar_1218309" in page.locator("#share").get_attribute("href")
+    page.select_option("#series", "scalar_1219826")
+    assert "0.2581" in page.locator("#caption").inner_text()
+    assert page.locator("#table tbody tr").count() == 288
     with page.expect_download() as download:
         page.click("#export")
     assert download.value.suggested_filename.endswith("-observations.csv")

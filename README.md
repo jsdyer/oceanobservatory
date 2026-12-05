@@ -1,16 +1,21 @@
 # Ocean Observatory
 
-Explore corrected dissolved oxygen and water temperature from two Ocean Networks Canada deployments in Saanich Inlet. Inspect depth, time, source citation and the original measurements.
+Explore historical Ocean Networks Canada (ONC) instrument readings from the Pacific, Arctic and Atlantic. The 5 December 2026 capture covers 16 fixed deployments. This is a historical comparison with selected UTC windows. It does not track current conditions.
 
 <!-- coolcode:guide -->
-Start at Saanich Inlet Sill (73 m), choose a January 2024 date, then switch between oxygen and temperature. Patricia Bay (89 m) offers a different historical deployment and its own DOI. Each chart plots the original observation times and keeps missing readings out of the range.
-Read daily oxygen ranges for the two Ocean Networks Canada deployments.
+Compare saved oxygen ranges from shallow to deep, or choose a shared date. On 1 October 2026, try China Creek at 113 m and Barkley Canyon Axis at 983 m. Select a site for the timestamped readings, source CSV and deployment DOI. Where available, switch temperature between Celsius and kelvin. Different sites, dates and instruments can all affect the comparison.
 <!-- /coolcode:guide -->
 
-First edition sources are [Saanich Inlet Sill, DOI 10.34943/132ebdee-d25b-4ee5-825f-d8fb9edf3c20](https://doi.org/10.34943/132ebdee-d25b-4ee5-825f-d8fb9edf3c20) and [Patricia Bay, DOI 10.34943/63597526-0b16-4079-9e28-56a1f3b22355](https://doi.org/10.34943/63597526-0b16-4079-9e28-56a1f3b22355). The public ERDDAP subsets cover 2024-01-10 through 2024-02-08 and 2021-03-29 through 2021-04-28 UTC respectively. The source’s corrected oxygen and Kelvin measurements are rounded to four decimals. Individual quality flags are unavailable in these public ERDDAP files. See the [Ocean Networks Canada data policy](https://www.oceannetworks.ca/data/data-policy/) for attribution and conditions.
+## Reading the samples
+
+- Saanich Inlet Sill (73 m) and Patricia Bay (89 m) retain every row returned for their selected windows. Saanich observations stop on 31 January 2024 even though the query extends through 8 February. Patricia Bay covers 29 March through 28 April 2021. The original readings are preserved, with the full final UTC day now included.
+- Each additional deployment shows a selected day. To keep high-frequency records practical to browse, the collector takes the first returned row in each occupied five-minute UTC interval, including any missing fields. Times are the actual timestamps. Ranges describe saved readings and can miss extremes. Daily means weight each reported sample equally. Use the original CSV link for all returned rows.
+- Oxygen uses ONC's corrected field in mL/L. Source temperatures are in kelvin. Values are rounded to four decimals and Celsius display subtracts 273.15. Blank or NaN means unavailable. Zero is a reading. Some exports lack temperature entirely. No individual quality flags are available in these exports, so the checks cannot establish sensor accuracy.
+- Each deployment links its ONC record, original query and DOI. Consult the [ONC data policy](https://www.oceannetworks.ca/data/data-policy/) when reusing data. Filtering and CSV creation run locally. Source links contact their publishers.
+- The offline build publishes daily result pages under `/records/` and a project sitemap from the same saved data as the explorer.
 
 ## Expand or customize
 
-Choose a public tabledap deployment with the same columns and units, add its ID, DOI and date interval to `DEPLOYMENTS` in `scripts/collect.py`, then run `python3 scripts/collect.py`. The first edition needs no ONC token. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 scripts/build.py`. GitHub Actions publishes the checked-in capture. Date and metric filters run in the browser.
+In `scripts/collect.py`, append the numeric part of a public ONC scalar deployment ID, inclusive UTC start and end dates and the sampling interval in minutes to `DEPLOYMENTS`. Use zero for every returned row. Choose a distinct site name for each result route. Use bounded windows and review the instrument, reported location, units, returned time span and ranges. No token is required.
 
-The offline build also publishes `/records/` and a project sitemap from the same saved data used by the browser. The index links to each reported result, the source and a preselected explorer.
+Run `python3 scripts/collect.py` to fetch metadata and data from ONC. It checks fixed coordinates and depth, DOI format, columns, units, numeric review bounds, ordered unique UTC timestamps and retention of prior readings before replacing the edition. Review exceptions against the publisher before changing these checks. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py` with Playwright Chromium. Commit the reviewed capture and code on main for GitHub Actions to publish. Sync the guide and capture details in the CoolCode catalogue.
