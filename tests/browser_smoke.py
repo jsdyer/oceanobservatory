@@ -55,8 +55,31 @@ def exercise(page):
     assert "scalar_1218309.csv" in page.locator("#raw").get_attribute("href")
     assert "series=scalar_1218309" in page.locator("#share").get_attribute("href")
     page.select_option("#series", "scalar_1219826")
-    assert "0.2581" in page.locator("#caption").inner_text()
+    assert "0.2581" in page.locator("#summary-text").inner_text()
     assert page.locator("#table tbody tr").count() == 288
+    # The line changes only the visual guide. Source values and selected time survive.
+    page.select_option("#series","scalar_1217928")
+    assert "40 minutes" in page.inner_text("#range")
+    assert page.is_checked("#connect")
+    page.click("#high")
+    assert "1.167 mL/L" in page.inner_text("#value")
+    assert "01:21:20.638" in page.inner_text("#value")
+    connected = page.locator("#plot").evaluate("c => c.toDataURL()")
+    page.uncheck("#connect")
+    assert page.locator("#plot").evaluate("c => c.toDataURL()") != connected
+    assert "line=0" in page.url
+    page.reload()
+    page.locator("#reading").wait_for()
+    assert not page.is_checked("#connect")
+    assert "01:21:20.638" in page.inner_text("#value")
+    page.press("#reading", "ArrowRight")
+    assert "02:01:20" in page.inner_text("#value")
+    page.check("#connect")
+    page.locator("#plot").click(position={"x":68,"y":115})
+    assert "00:01:20" in page.inner_text("#value")
+    page.select_option("#series","scalar_1218784")
+    assert "17:55" in page.inner_text("#range") and "18:09" in page.inner_text("#range")
+    page.select_option("#series","scalar_1219826")
     with page.expect_download() as download:
         page.click("#export")
     assert download.value.suggested_filename.endswith("-observations.csv")

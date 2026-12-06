@@ -38,7 +38,7 @@ def publish_profiles(stage, tool):
             body += '<p>All returned rows are included. The mean weights each available reading equally.</p>'
         body += (f'<p>Ocean Networks Canada instrument {escape(deployment["instrument"])}. The sample uses the corrected oxygen field from ERDDAP. '
                  'Individual quality flags are not provided in this export. A missing day has no usable observations in this capture.</p>')
-        body += '<p>' + link(tool["url"] + "?" + urlencode({"series": deployment["id"], "date": low_time[:10]}) + "#inspect", "Inspect the lowest-reading day") + ' · ' + link(deployment["raw"], "Original CSV") + " · " + link(deployment["source"], "Ocean Networks Canada ERDDAP source") + ' · ' + link("https://doi.org/" + deployment["doi"], "Cite this deployment") + '</p>'
+        body += '<p>' + link(tool["url"] + "?" + urlencode({"series": deployment["id"], "date": low_time[:10], "at": low_time}) + "#inspect", "Inspect the lowest-reading day") + ' · ' + link(deployment["raw"], "Original CSV") + " · " + link(deployment["source"], "Ocean Networks Canada ERDDAP source") + ' · ' + link("https://doi.org/" + deployment["doi"], "Cite this deployment") + '</p>'
         body += '<p>' + link("/tidereceipt/", "Compare separate Canadian tide gauge observations and predictions") + '</p>'
         records.append((slug(site), title, title, intro, body))
     publish(stage, tool, "records", "Canadian dissolved oxygen deployment summaries",

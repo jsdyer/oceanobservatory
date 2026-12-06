@@ -68,3 +68,16 @@ thead th { position: sticky; top: 0; background: var(--surface); }
   #sites a { grid-template-columns: 1fr; gap: .3rem; }
   #sites a > :last-child { font-size: .9rem; }
 }
+figcaption,.reading { display:flex; align-items:center; justify-content:space-between; gap:.25rem 1rem; flex-wrap:wrap; }
+figcaption label.inline { margin:0; cursor:pointer; font-size:.95rem; }
+#connect { width:1.15rem; height:1.15rem; accent-color:var(--sea); }
+#plot { cursor:crosshair; }
+#inspect-point { background:var(--paper); padding:.65rem .85rem; border-radius:.4rem; }
+#value { font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+#inspect-point button { padding:.35rem .7rem; }
+#inspect-point label, #summary-text, #range, #method { font-size:.91rem; font-weight:400; }
+#inspect-point label { margin:.25rem 0 0; }
+#reading { padding:0; margin:0; accent-color:var(--sea); cursor:pointer; }
+#inspect { scroll-margin-top:5rem; }
+@media print { #reading, #inspect-point label, figcaption label.inline { display:none; } }
+#summary-text { margin:.65rem 0 0; }

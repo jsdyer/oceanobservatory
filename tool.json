@@ -1,7 +1,7 @@
 {
   "id": "oceanobservatory",
   "title": "Ocean Observatory",
-  "description": "Compare historical dissolved oxygen readings across Canadian waters and inspect water temperature where the sensor reports it.",
+  "description": "Follow oxygen and water temperature readings from Canadian ocean sensors. Pick a point on the chart, find the highest or lowest saved reading and compare sites by depth.",
   "category": "explorers",
   "tags": [
     "ocean",
@@ -11,7 +11,11 @@
     "temperature",
     "Arctic",
     "Pacific",
-    "Atlantic"
+    "Atlantic",
+    "ocean oxygen chart",
+    "Endeavour South",
+    "China Creek",
+    "Ocean Networks Canada"
   ],
   "icon": "map",
   "url": "/oceanobservatory/",

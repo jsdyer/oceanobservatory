@@ -3,8 +3,15 @@
 Explore historical Ocean Networks Canada (ONC) instrument readings from the Pacific, Arctic and Atlantic. The 5 December 2026 capture covers 16 fixed deployments. This is a historical comparison with selected UTC windows. It does not track current conditions.
 
 <!-- coolcode:guide -->
-Compare saved oxygen ranges from shallow to deep, or choose a shared date. On 1 October 2026, try China Creek at 113 m and Barkley Canyon Axis at 983 m. Select a site for the timestamped readings, source CSV and deployment DOI. Where available, switch temperature between Celsius and kelvin. Different sites, dates and instruments can all affect the comparison.
+Start at Endeavour South, where the sensor recorded oxygen about every 40 minutes. Follow the line, tap a dot or use Highest and Lowest to inspect the exact values. Turn off Connect readings for dots alone. Share a selected reading or compare sites on a common date.
 <!-- /coolcode:guide -->
+
+## Following the dots
+
+- [Endeavour South](https://coolcode.ca/oceanobservatory/?series=scalar_1217928&date=2026-05-01#inspect) has 36 readings on May 1, 2026. [China Creek](https://coolcode.ca/oceanobservatory/?series=scalar_1217325&date=2026-10-01&at=2026-10-01T07%3A15%3A00.878Z#inspect) shows the highest saved oxygen reading for October 1. Try switching to temperature at the same timestamp.
+- Straight segments join consecutive reported values. They guide the eye and add no values to the table, ranges, daily means or CSV. Tapping the chart picks the nearest saved reading in time. The slider steps through actual readings. Lowest and Highest choose the earliest tied reading. The link preserves the selected UTC timestamp (`at`) and dots-only mode (`line=0`).
+- A missing measurement breaks the line for that measurement. A time step more than 1.5 times the usual spacing also breaks it. We use the lower median of positive steps over the entire deployment window so a day filter cannot erase a break. Full exports use elapsed time. For thinned exports we measure steps between UTC sampling intervals because consecutive intervals can have readings at different offsets. All dots keep their original times. This is a display rule. The reason for a gap can be unknown.
+- For example, [Strait of Georgia Central](https://coolcode.ca/oceanobservatory/?series=scalar_1218784&date=2026-10-01#inspect) has a break between 17:55 and 18:09 UTC on October 1, 2026. Endeavour South has wider but regular spacing, so its line stays connected.
 
 ## Reading the samples
 

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
   <title>Canadian Ocean Oxygen and Temperature Records · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./app.mjs?v=2"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -17,7 +17,8 @@
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
     <p id="retrieved" role="status">Loading the published observations…</p>
-    <p><a href="#inspect">Jump to the sensor chart and downloads</a> · <a href="./records/">Daily summaries</a></p>
+    <p><a href="#inspect">See a sensor chart</a> · <a href="./records/">Daily summaries</a></p>
+    <p class="examples">Try <a href="?series=scalar_1217928&amp;date=2026-05-01#inspect">36 readings at Endeavour South</a> or <a href="?series=scalar_1217325&amp;date=2026-10-01&amp;at=2026-10-01T07%3A15%3A00.878Z#inspect">the oxygen peak at China Creek</a>.</p>
     <section>
       <h2>How much oxygen did each sensor record?</h2>
       <p>Sites run from shallow to deep. They cover different places and dates, so depth alone cannot explain the differences. Choose a shared date to narrow the comparison. Most sites show one reading per occupied five-minute interval, so brief peaks can be missed.</p>
@@ -35,12 +36,19 @@
         <div><label for="date">Observation date</label><select id="date"></select></div>
       </form>
       <p id="context"></p>
-      <p id="method"></p>
+
       <figure>
-        <figcaption id="caption"></figcaption>
-        <canvas id="plot" width="1000" height="255" role="img" hidden></canvas>
+        <figcaption><span id="caption"></span><label class="inline"><input type="checkbox" id="connect" checked disabled> Connect readings</label></figcaption>
+        <canvas id="plot" width="1000" height="255" role="img" aria-describedby="range" hidden></canvas>
+        <div id="inspect-point" hidden>
+          <div class="reading"><output id="value" for="reading"></output><span><button type="button" id="low">Lowest</button> <button type="button" id="high">Highest</button></span></div>
+          <label for="reading">Tap the chart or move through the saved readings</label>
+          <input type="range" id="reading" min="0" max="0" value="0" step="1">
+        </div>
+        <p id="summary-text"></p>
         <p id="range"></p>
       </figure>
+      <p id="method"></p>
       <p><a id="source" href="https://dap.oceannetworks.ca/erddap/tabledap/scalar_1214149.html">Open publisher’s data</a> · <a id="doi">Dataset citation</a> · <a id="raw">Original ONC CSV</a></p>
 
       <div class="actions"><button type="button" id="export" disabled>Download saved rows in source units</button><a id="share">Link to this selection</a></div>
