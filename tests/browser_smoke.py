@@ -31,9 +31,78 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                exercise_world(page, screenshots)
+                assert not errors, errors
                 browser.close()
         finally:
             server.shutdown()
+
+
+def exercise_world(page, screenshots):
+    """Isolated fixture for the documented WMTS responses, never sent to the publisher."""
+    import base64
+    import json
+    from urllib.parse import urlsplit, parse_qsl
+
+    dataset = 'INSITU_GLO_PHY_TS_OA_NRT_013_002/cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M_202603'
+    values = ''.join(f'<Value>{year}-{month:02d}-01T00:00:00Z</Value>'
+                     for year in (2024, 2025) for month in range(1, 13))
+    layers = ''.join(f'<Layer><Identifier>{dataset}/{variable}</Identifier>'
+                     f'<Dimension><Identifier>time</Identifier>{values}</Dimension></Layer>'
+                     for variable in ('TEMP', 'PSAL'))
+
+    def wmts(route):
+        args = dict(parse_qsl(urlsplit(route.request.url).query))
+        headers = {'access-control-allow-origin': '*'}
+        if args['request'] == 'GetCapabilities':
+            return route.fulfill(content_type='application/xml', headers=headers,
+                                 body=f'<Capabilities>{layers}</Capabilities>')
+        if args['request'] == 'GetTile':
+            pixel = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
+            return route.fulfill(content_type='image/png', headers=headers, body=pixel)
+        lon = round((int(args['tilecol'])*256 + int(args['i']))*180/8192 - 180)
+        lat = round(90 - (int(args['tilerow'])*256 + int(args['j']))*180/8192)
+        variable = args['layer'].split('/')[-1]
+        units = 'degree_Celsius' if variable == 'TEMP' else 'PSS-78'
+        value = None if lat == 53 and lon == -110 else 10 + int(args['time'][5:7]) / 10
+        properties = dict(datasetId=dataset, variableId=variable, units=units, lat=lat, lon=lon, value=value)
+        route.fulfill(content_type='application/json', headers=headers, body=json.dumps({'features':[{'properties':properties}]}))
+
+    page.route("https://wmts.marine.copernicus.eu/**", wmts)
+    earlier = page.input_value("#series")
+    page.click("#world-link")
+    page.locator("#current-value").filter(has_text="11.20 °C").wait_for()
+    page.locator("#map-error").wait_for(state="hidden")
+    page.fill("#latitude", "-32.2")
+    page.fill("#longitude", "-55.3")
+    page.click("#choose-point button")
+    page.select_option("#quantity", "PSAL")
+    page.select_option("#depth", "100")
+    page.locator("#current-value").filter(has_text="11.20 PSS-78").wait_for()
+    assert "32° S · 55° W · 100 m" in page.inner_text("#location")
+    assert "lat=-32" in page.url and "lon=-55" in page.url
+    page.click("#history-button")
+    page.locator("#monthly").wait_for()
+    assert page.locator("#monthly-rows tr").count() == 12
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.screenshot(path=str(screenshots / "world-mobile.png"), full_page=True)
+    with page.expect_download() as download:
+        page.click("#monthly-csv")
+    assert "moi-00037" in Path(download.value.path()).read_text()
+    page.click("#canada-link")
+    assert page.input_value("#series") == earlier
+    page.click("#world-link")
+    assert "32° S · 55° W" in page.inner_text("#location")
+    page.fill("#latitude", "53")
+    page.fill("#longitude", "-110")
+    page.click("#choose-point button")
+    page.locator("#current-value").filter(has_text="No estimate here").wait_for()
+    assert page.is_disabled("#history-button")
+    assert not page.locator("#monthly").is_visible()
+    page.set_viewport_size({"width": 1150, "height": 920})
+    page.locator("#tiles").click(position={"x":200, "y":140})
+    page.locator("#current-value").filter(has_text="PSS-78").wait_for()
+    assert "53° N · 110° W" not in page.inner_text("#location")
 
 
 def exercise(page):

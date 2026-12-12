@@ -74,7 +74,7 @@ def capture(today, frames):
     import numpy as np
 
     username = os.environ['COPERNICUS_MARINE_USERNAME'].strip()
-    password = os.environ['COPERNICUS_MARINE_PASSWORD']
+    password = os.environ['COPERNICUS_MARINE_PASSWORD'].rstrip('\r\n')
     if not (username and password):
         raise ValueError('Missing credentials')
     STAGE = 'opening the authenticated Marine dataset'

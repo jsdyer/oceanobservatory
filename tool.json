@@ -1,7 +1,7 @@
 {
   "id": "oceanobservatory",
   "title": "Ocean Observatory",
-  "description": "Follow oxygen and water temperature readings from Canadian ocean sensors. Pick a point on the chart, find the highest or lowest saved reading and compare sites by depth.",
+  "description": "Explore Canadian sensor readings or compare monthly ocean temperature and salinity worldwide at 1 m and 100 m.",
   "category": "explorers",
   "tags": [
     "ocean",
@@ -15,7 +15,10 @@
     "ocean oxygen chart",
     "Endeavour South",
     "China Creek",
-    "Ocean Networks Canada"
+    "Ocean Networks Canada",
+    "Copernicus Marine",
+    "salinity",
+    "world ocean map"
   ],
   "icon": "map",
   "url": "/oceanobservatory/",
@@ -23,7 +26,7 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "Historical Ocean Networks Canada ERDDAP samples include corrected oxygen, available water temperatures and deployment citations."
+    "mode": "mixed",
+    "detail": "Historical Ocean Networks Canada ERDDAP readings and monthly Copernicus Marine estimates at 1 m and 100 m. World ocean uses public map requests or a saved snapshot."
   }
 }

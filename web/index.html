@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>Canadian Ocean Oxygen and Temperature Records · CoolCode</title>
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script type="module" src="./app.mjs?v=2"></script>
+  <title>Ocean Observatory · Canadian sensors and world ocean maps · CoolCode</title>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./tabs.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">{{TITLE}} source &amp; instructions ↗</a></header>
   <main id="main">
-    <h1>Ocean Observatory</h1>
+    <h1>{{TITLE}}</h1>
+    <nav class="views" aria-label="Ocean data">
+      <a id="canada-link" href="./" aria-current="page">Canadian sensors</a>
+      <a id="world-link" href="?view=world">World ocean</a>
+    </nav>
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
+    <div id="canada">
     <p id="retrieved" role="status">Loading the published observations…</p>
     <p><a href="#inspect">See a sensor chart</a> · <a href="./records/">Daily summaries</a></p>
     <p class="examples">Try <a href="?series=scalar_1217928&amp;date=2026-05-01#inspect">36 readings at Endeavour South</a> or <a href="?series=scalar_1217325&amp;date=2026-10-01&amp;at=2026-10-01T07%3A15%3A00.878Z#inspect">the oxygen peak at China Creek</a>.</p>
@@ -57,7 +61,57 @@
     </section>
     <!-- common-use-links -->
     <aside aria-label="Coverage">Observations are selected historical deployment windows. The ERDDAP source provides the original readings, units and metadata. Individual quality flags are unavailable in these exports. Corrected readings may still contain instrument errors. Filters run in your browser. Source and citation links open external sites. See the <a href="https://www.oceannetworks.ca/data/data-policy/">ONC data policy</a>.</aside>
+    </div>
+    <div id="world" hidden>
+      <p id="ocean-status" role="status">Checking available months…</p>
+      <a id="data-mode" hidden></a>
+      <section aria-labelledby="world-title" id="world-main" hidden>
+        <div class="world-controls">
+          <label>Measurement<select id="quantity"><option value="TEMP">Temperature</option><option value="PSAL">Salinity</option></select></label>
+          <label>Depth<select id="depth"><option value="1">1 m</option><option value="100">100 m</option></select></label>
+          <label>Month<select id="month"></select></label>
+        </div>
+        <h2 id="world-title"></h2>
+        <p id="where">Tap the ocean or enter coordinates. Points snap to whole degrees.</p>
+        <div id="world-map">
+          <canvas id="tiles" width="1024" height="512" role="img" aria-labelledby="world-title" aria-describedby="where scale-label"></canvas>
+          <span id="marker" hidden></span>
+        </div>
+        <div id="scale-label"><span id="scale-low"></span><span id="colour"></span><span id="scale-high"></span><span>Grey = no estimate</span></div>
+        <p id="map-error" role="status" hidden></p>
+        <div id="point-summary" aria-live="polite">
+          <h3 id="location"></h3>
+          <strong id="current-value"></strong>
+          <p id="change"></p>
+        </div>
+        <div id="world-examples" class="actions"></div>
+        <form id="choose-point">
+          <label>Latitude<input type="number" step="any" min="-77" max="89" id="latitude" required></label>
+          <label>Longitude<input type="number" step="any" min="-180" max="180" id="longitude" required></label>
+          <button>Inspect point</button>
+        </form>
+        <small>Use negative numbers for south or west. Coverage runs from 77° S to 89° N.</small>
+        <div class="actions">
+          <button id="history-button" type="button">Plot 12 months</button>
+          <a id="world-share">Link to this point</a>
+        </div>
+        <p id="series-status" role="status"></p>
+        <figure id="monthly" hidden>
+          <figcaption id="monthly-title"></figcaption>
+          <canvas id="monthly-plot" role="img" aria-labelledby="monthly-title" aria-describedby="monthly-summary"></canvas>
+          <p id="monthly-summary"></p>
+          <details><summary>Monthly values</summary>
+            <table><thead><tr><th>Month</th><th id="monthly-units"></th></tr></thead><tbody id="monthly-rows"></tbody></table>
+          </details>
+          <button id="monthly-csv" type="button">Download point CSV</button>
+        </figure>
+      </section>
+      <aside aria-label="World ocean source">
+        <p>These monthly estimates combine ocean observations across an area. A point can differ from a nearby sensor, especially near shore. Practical salinity uses the unitless PSS-78 scale. Grey includes land and areas without data at this depth. Map colours stop at the legend limits. Point values retain the full range.</p>
+        <p>Generated using E.U. Copernicus Marine Service Information. <a href="https://doi.org/10.48670/moi-00037" referrerpolicy="no-referrer">DOI 10.48670/moi-00037</a> · <a href="https://data.marine.copernicus.eu/product/INSITU_GLO_PHY_TS_OA_NRT_013_002/description" referrerpolicy="no-referrer">Source and methods</a></p>
+      </aside>
+    </div>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. <a href="{{SOURCE_URL}}">Source &amp; instructions</a> · {{ISSUE_LINK}}</footer>
 </body>
 </html>

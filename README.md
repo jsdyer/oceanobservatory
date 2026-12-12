@@ -1,10 +1,22 @@
 # Ocean Observatory
 
-Explore historical Ocean Networks Canada (ONC) instrument readings from the Pacific, Arctic and Atlantic. The 5 December 2026 capture covers 16 fixed deployments. This is a historical comparison with selected UTC windows. It does not track current conditions.
+Explore historical Ocean Networks Canada (ONC) instrument readings from the Pacific, Arctic and Atlantic. The 5 December 2026 capture covers 16 fixed deployments. These are historical UTC windows. The separate World ocean tab compares global monthly estimates from Copernicus Marine.
 
 <!-- coolcode:guide -->
-Start at Endeavour South, where the sensor recorded oxygen about every 40 minutes. Follow the line, tap a dot or use Highest and Lowest to inspect the exact values. Turn off Connect readings for dots alone. Share a selected reading or compare sites on a common date.
+Choose Canadian sensors to inspect individual oxygen and temperature readings. On World ocean, tap any offshore point or enter coordinates. Choose a month, switch between 1 m and 100 m, then plot a year of temperature or salinity and download the values.
 <!-- /coolcode:guide -->
+
+## World ocean
+
+[Open the world map](https://coolcode.ca/oceanobservatory/?view=world) and tap any ocean location, or type a latitude from −77 to 89 and longitude from −180 to 180. Coordinates round to whole degrees. Negative means south or west. Change month, depth (1 m or 100 m) and measurement. The result compares the same point, measurement and depth one year apart, using the two displayed values. Plot 12 months ends at the chosen month. Missing months break the line and leave the CSV value empty. A grey area can be land, shallow water or missing coverage. No other point is substituted.
+
+The [Copernicus Marine product](https://data.marine.copernicus.eu/product/INSITU_GLO_PHY_TS_OA_NRT_013_002/description) uses observations to estimate monthly conditions over a grid. These fields and the Canadian sensor samples have different spatial and temporal coverage. Temperature is in °C and practical salinity is dimensionless on PSS-78. The colour scale saturates outside −2 to 32 °C and 30 to 38 PSS-78. The numbers and CSV cover the full measured range. Generated using E.U. Copernicus Marine Service Information. [DOI 10.48670/moi-00037](https://doi.org/10.48670/moi-00037).
+
+### Connections and reuse
+
+- The Canadian explorer uses local files. Opening World ocean requests the [published layer metadata](https://wmts.marine.copernicus.eu/teroWmts/INSITU_GLO_PHY_TS_OA_NRT_013_002/cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M_202603?service=WMTS&request=GetCapabilities) and the two map tiles for the current selection. [WMTS](https://help.marine.copernicus.eu/en/articles/6478168-how-to-use-the-copernicus-marine-web-map-tile-service-wmts) receives the selected month, layer, depth and grid point via GetTile and GetFeatureInfo. The point lookup also requests the preceding year if covered. Plotting a year requests up to 12 values with two requests at a time and reuses results in memory. Dates come from GetCapabilities. No sign-in or key is used for this public view.
+- Reuse the data functions in `web/ocean-model.mjs` and `web/ocean-source.mjs`. Join on dataset, UTC month, latitude, longitude, depth in metres and variable (TEMP or PSAL). Confirm unit and grid agreement before comparing with Canadian sensor data. Share URLs contain the selections. Sharing, visiting or refreshing one can send those parameters to the site host. No geolocation permission or storage is requested.
+- An optional GitHub Actions capture uses the authenticated Copernicus Marine Toolbox `open_dataset` with `cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M` via `geoseries`. The [product catalogue](https://stac.marine.copernicus.eu/metadata/INSITU_GLO_PHY_TS_OA_NRT_013_002/product.stac.json) lists available editions. When a verified capture exists, the link above the map switches to an archive that keeps point lookups in the browser. The archive also loads when the online catalogue is unavailable. It never silently replaces an unavailable individual reading.
 
 ## Following the dots
 
@@ -22,6 +34,10 @@ Start at Endeavour South, where the sensor recorded oxygen about every 40 minute
 - The offline build publishes daily result pages under `/records/` and a project sitemap from the same saved data as the explorer.
 
 ## Expand or customize
+
+Edit `EXAMPLES` in `web/world-config.mjs` to change the shortcut names and coordinates. Any covered point works without changing that file. Update `VERSION` if Copernicus retires the published layer, verify available dates, units and depths against GetCapabilities, and update the browser fixture. The online map reads published months on each visit. No Worker, scheduled job or secret is needed.
+
+For the optional offline archive, put the Marine account login and password in GitHub Actions repository secrets `COPERNICUS_MARINE_USERNAME` and `COPERNICUS_MARINE_PASSWORD`. A federated CDSE web login alone [does not work with the Toolbox](https://help.marine.copernicus.eu/en/articles/8632322-copernicus-marine-toolbox-troubleshoots). Run **Browser tool · Check and publish** from `main` with **Refresh the Copernicus Marine monthly archive** checked. The job refreshes the latest saved month and missing months, validates dimensions and physical limits, then commits just the data files and deploys the tested revision. A failed capture stops before commit. Earlier months remain when the online window moves. The archive consists of a dated index plus gzip-compressed annual grids, by month, then TEMP at 1 m and 100 m followed by PSAL at 1 m and 100 m. Each 167 × 360 raster runs south to north and west to east in signed little-endian hundredths, with −32768 for missing data.
 
 In `scripts/collect.py`, append the numeric part of a public ONC scalar deployment ID, inclusive UTC start and end dates and the sampling interval in minutes to `DEPLOYMENTS`. Use zero for every returned row. Choose a distinct site name for each result route. Use bounded windows and review the instrument, reported location, units, returned time span and ranges. No token is required.
 

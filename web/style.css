@@ -81,3 +81,39 @@ figcaption label.inline { margin:0; cursor:pointer; font-size:.95rem; }
 #inspect { scroll-margin-top:5rem; }
 @media print { #reading, #inspect-point label, figcaption label.inline { display:none; } }
 #summary-text { margin:.65rem 0 0; }
+
+.views { display:flex; border-bottom:1px solid var(--line); gap:.5rem; margin-top:1rem; }
+.views a { display:flex; text-align:center; align-items:center; padding:.65rem clamp(.4rem, 2vw, 1.25rem); font-weight:650; border-bottom:4px solid transparent; }
+.views [aria-current] { text-decoration:none; color:var(--sea); background:var(--surface); border-color:var(--sea); }
+#world .world-controls, #choose-point { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:.75rem; align-items:end; }
+#world select, #world input { margin-top:.2rem; font-weight:400; }
+#world label { margin:0; min-width:0; }
+#world-title { margin:1rem 0 0; font-size:clamp(1.15rem, 3vw, 1.5rem); }
+#where { margin:.25rem 0 .65rem; }
+#world-map { position:relative; overflow:hidden; border-radius:.45rem; background:#b7c3cd; cursor:crosshair; }
+#tiles { height:auto; aspect-ratio:2; border:0; margin:0; }
+#marker { position:absolute; width:15px; height:15px; border-radius:50%; border:3px solid white; transform:translate(-50%, -50%); box-shadow:0 0 0 2px #07192c, 0 0 0 6px #07192c40; pointer-events:none; }
+#scale-label { display:flex; gap:.5rem; font-size:.875rem; margin-block:.6rem; align-items:center; flex-wrap:wrap; }
+#colour { height:.7rem; border-radius:1rem; flex:1; min-width:5rem; }
+#world-examples { margin-block:.55rem; gap:.15rem 1rem; }
+#world-examples button { color:var(--sea); background:none; border:0; padding:.3rem 0; text-decoration:underline; text-underline-offset:.2rem; }
+#choose-point { grid-template-columns:1fr 1fr auto; }
+#point-summary { margin-top:1rem; border-left:4px solid var(--sea); background:var(--paper); padding:.8rem 1rem; font-variant-numeric:tabular-nums; }
+#point-summary h3, #change { margin:0; font-size:1rem; }
+#current-value { font-size:1.45rem; }
+#monthly-plot { height:14rem; }
+#world aside { overflow-wrap:anywhere; }
+@media (max-width:38rem) {
+  #world .world-controls { grid-template-columns:1.3fr .8fr 1.2fr; gap:.4rem; font-size:.85rem; }
+  #world .world-controls select { padding-inline:.2rem; }
+  #choose-point { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #choose-point button { grid-column:1/-1; }
+  #scale-label span:last-child { width:100%; }
+  #world-main { padding:.75rem; }
+}
+#ocean-status { font-size:.93rem; margin-bottom:.75rem; }
+#world-main { margin-top:.7rem; }
+@media (max-width:23rem) {
+  #world .world-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #world .world-controls label:first-child { grid-column:1/-1; }
+}
