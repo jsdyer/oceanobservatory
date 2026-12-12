@@ -117,3 +117,45 @@ figcaption label.inline { margin:0; cursor:pointer; font-size:.95rem; }
   #world .world-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
   #world .world-controls label:first-child { grid-column:1/-1; }
 }
+
+#wave-fields { padding:0; border:none; margin:0; }
+#wave-fields legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#wave-grid { white-space:pre-line; }
+#wave-selected, .wave-panel strong { overflow-wrap:anywhere; }
+#wave-body tr { scroll-margin-top:4rem; }
+.wave-places, .wave-custom { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+.wave-custom { margin-top:.5rem; font-size:.93rem; }
+#wave-fields select, #wave-fields input { font-weight:400; font-size:1rem; }
+#wave-fields .actions { margin-top:.7rem; }
+#wave-status { font-weight:600; color:var(--sea); }
+#wave-status[data-error] { color:inherit; border-left:4px solid #db7f48; padding-left:.8rem; }
+#wave-range { font-weight:400; font-size:.9rem; }
+.wave-panel { margin-top:.5rem; padding:1.1rem 1.35rem .4rem; background:#072d45; color:#f1fbff; border-radius:.5rem; font-variant-numeric:tabular-nums; }
+.wave-panel strong { display:block; font-size:1rem; }
+.wave-panel .wave-places > div { display:grid; grid-template-rows:1fr auto auto; }
+.wave-panel strong::before { content:""; display:inline-block; vertical-align:middle; width:1.4rem; border-bottom:3px solid #68efce; margin-right:.45rem; }
+#wave-name-b::before { border-bottom:3px dashed #ffc080; }
+.wave-panel span { font-weight:700; display:block; font-size:clamp(1.35rem,4vw,1.95rem); line-height:1.35; }
+.wave-panel small { display:block; }
+.wave-panel output { font-weight:650; }
+.wave-panel label { font-weight:400; font-size:.9rem; margin:.5rem 0 0; }
+#wave-hour { cursor:pointer; padding:0; margin:0; accent-color:#68efce; }
+#wave-chart { border:0; cursor:crosshair; height:14rem; }
+#wave-grid, #wave-method { font-size:.91rem; overflow-wrap:anywhere; }
+#wave-table { font-size:.9rem; }
+#wave-table [aria-current] { background:var(--paper); color:var(--sea); font-weight:700; }
+
+#waves aside { overflow-wrap:anywhere; }
+@media (max-width:42rem) {
+  .views { gap:0; }
+  .views a { flex:1; justify-content:center; font-size:.92rem; line-height:1.3; padding:.6rem .25rem; }
+  #waves section { padding:.8rem; }
+  #waves h2 { font-size:1.22rem; margin-bottom:.5rem; }
+  #wave-fields .wave-places:has(.wave-custom:not([hidden])) { grid-template-columns:1fr; }
+  .wave-panel { padding:.85rem .65rem .25rem; }
+  .wave-panel strong { font-size:.91rem; }
+  .wave-panel strong::before { width:1rem; }
+  .wave-panel small { font-size:.8rem; }
+  #wave-chart { height:11rem; }
+  #wave-table th, #wave-table td { padding:.5rem .3rem; }
+}

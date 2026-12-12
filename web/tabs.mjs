@@ -1,28 +1,32 @@
-// Keep both explorers and the shared header mounted when switching sources.
-const canada = document.getElementById("canada");
-const world = document.getElementById("world");
-const localLink = document.getElementById("canada-link");
-const worldLink = document.getElementById("world-link");
+// Keep each explorer and the shared header mounted while switching sources.
+const views = {
+  canada: "./app.mjs?v=2",
+  world: "./world.mjs",
+  waves: "./waves.mjs",
+};
+const link = id => document.getElementById(id + "-link");
+let current;
 
-function showWorld(active) {
-  canada.hidden = active;
-  world.hidden = !active;
-  const [show, hide] = active ? [worldLink, localLink] : [localLink, worldLink];
-  show.setAttribute("aria-current", "page");
-  hide.removeAttribute("aria-current");
-  if (active) import("./world.mjs");
-  else import("./app.mjs?v=2");
+function show(id) {
+  current = id;
+  for (const key of Object.keys(views)) {
+    document.getElementById(key).hidden = key !== id;
+    if (key === id) link(key).setAttribute("aria-current", "page");
+    else link(key).removeAttribute("aria-current");
+  }
+  import(views[id]);
   window.dispatchEvent(new Event("resize"));
 }
 
-for (const link of [localLink, worldLink]) {
-  link.addEventListener("click", event => {
+for (const id of Object.keys(views)) {
+  link(id).addEventListener("click", event => {
     if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    if (link.hasAttribute("aria-current")) return;
-    (world.hidden ? localLink : worldLink).href = location.href;
-    history.replaceState(null, "", link.href);
-    showWorld(link === worldLink);
+    if (current === id) return;
+    link(current).href = location.href;
+    history.replaceState(null, "", link(id).href);
+    show(id);
   });
 }
-showWorld(new URL(location.href).searchParams.get("view") === "world");
+const initial = new URL(location.href).searchParams.get("view");
+show(Object.hasOwn(views, initial) ? initial : "canada");

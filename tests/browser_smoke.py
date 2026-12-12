@@ -32,10 +32,75 @@ def main():
                 assert not errors, errors
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 exercise_world(page, screenshots)
+                exercise_waves(page, screenshots)
                 assert not errors, errors
                 browser.close()
         finally:
             server.shutdown()
+
+
+def exercise_waves(page, screenshots):
+    """Use the saved response schema so CI never sends visitor coordinates elsewhere."""
+    import json
+    from urllib.parse import parse_qs, urlsplit
+    requests = []
+    example = json.loads((ROOT / "web/data/wave-example.json").read_text())
+    def marine(route):
+        requests.append(route.request.url)
+        headers = {"access-control-allow-origin": "*"}
+        if len(requests) > 1:
+            return route.fulfill(status=429, headers=headers, body="")
+        data = example["forecasts"]
+        data[0].update(latitude=-34, longitude=152.25)
+        data[0]["hourly"]["wave_height"][0] = None
+        route.fulfill(content_type="application/json", headers=headers, body=json.dumps(data))
+
+    page.route("https://marine-api.open-meteo.com/**", marine)
+    earlier = page.inner_text("#location")
+    page.click("#waves-link")
+    page.locator("#wave-result").wait_for()
+    assert page.url.endswith("?view=waves") and not requests
+    assert "Saved example" in page.inner_text("#wave-status")
+    page.click("#wave-gap")
+    assert "2.38 m higher" in page.inner_text("#wave-selected")
+    page.press("#wave-hour", "ArrowRight")
+    assert "21:00" in page.inner_text("#wave-selected")
+    page.locator("#wave-chart").click(position={"x": 38, "y": 50})
+    assert "0.62 m higher" in page.inner_text("#wave-selected")
+    page.click("#wave-row-link")
+    assert "2026-12-12 10:00" in page.inner_text("#wave-body [aria-current]")
+    page.screenshot(path=str(screenshots / "waves-desktop.png"), full_page=True)
+    page.set_viewport_size({"width": 360, "height": 820})
+    page.select_option("#wave-a", "custom")
+    page.fill("#lat-a", "-91")
+    page.click("#wave-load")
+    assert not requests
+    page.fill("#lat-a", "-34.11")
+    page.fill("#lon-a", "152.23")
+    page.click("#wave-load")
+    page.locator("#wave-status").filter(has_text="Forecast · retrieved").wait_for()
+    args = parse_qs(urlsplit(requests[0]).query)
+    assert len(requests) == 1 and args["latitude"][0].startswith("-34.11,")
+    assert "152.25°" in page.inner_text("#wave-grid") and "No height" in page.inner_text("#height-a")
+    assert "-34.11" not in page.url
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.screenshot(path=str(screenshots / "waves-mobile.png"), full_page=True)
+    with page.expect_download() as csv:
+        page.click("#wave-download")
+    assert "ncep_gfswave025" in Path(csv.value.path()).read_text()
+    with page.expect_download() as raw:
+        page.click("#wave-json")
+    assert json.loads(Path(raw.value.path()).read_text())["points"][0]["lat"] == -34.11
+    page.click("#wave-load")
+    page.locator("#wave-status").filter(has_text="request limit").wait_for()
+    assert "previous result" in page.inner_text("#wave-status") and "47/48" in page.inner_text("#wave-grid")
+    page.click("#world-link")
+    assert earlier == page.inner_text("#location")
+    page.click("#waves-link")
+    assert page.input_value("#lat-a") == "-34.11" and len(requests) == 2
+    page.reload()
+    page.locator("#wave-result").wait_for()
+    assert "Saved example" in page.inner_text("#wave-status") and len(requests) == 2
 
 
 def exercise_world(page, screenshots):

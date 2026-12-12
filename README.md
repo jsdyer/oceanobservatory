@@ -1,10 +1,21 @@
 # Ocean Observatory
 
-Explore historical Ocean Networks Canada (ONC) instrument readings from the Pacific, Arctic and Atlantic. The 5 December 2026 capture covers 16 fixed deployments. These are historical UTC windows. The separate World ocean tab compares global monthly estimates from Copernicus Marine.
+Explore historical Ocean Networks Canada (ONC) instrument readings from the Pacific, Arctic and Atlantic. The 5 December 2026 capture covers 16 fixed deployments. These are historical UTC windows. The separate World ocean tab compares global monthly estimates from Copernicus Marine. The Wave forecasts tab compares two offshore points using NOAA GFS Wave via Open-Meteo.
 
 <!-- coolcode:guide -->
-Choose Canadian sensors to inspect individual oxygen and temperature readings. On World ocean, tap any offshore point or enter coordinates. Choose a month, switch between 1 m and 100 m, then plot a year of temperature or salinity and download the values.
+Choose Canadian sensors to inspect individual oxygen and temperature readings. On World ocean, tap any offshore point or enter coordinates. Choose a month, switch between 1 m and 100 m, then plot a year of temperature or salinity and download the values. Under Wave forecasts, choose Largest difference to find the 2.38 m gap in the saved Tofino and Halifax example. Enter two offshore points and choose Compare latest forecast to send them to Open-Meteo for a new 48-hour chart.
 <!-- /coolcode:guide -->
+
+## Compare two wave forecasts
+
+[Wave forecasts](https://coolcode.ca/oceanobservatory/?view=waves) opens a [saved example](web/data/wave-example.json) fetched at 10:49 UTC on 12 December 2026. At 20:00 UTC on 13 December the model predicted a significant wave height of 3.58 m off Tofino and 1.20 m off Halifax. Select **Largest difference** to see that 2.38 m gap. Each time is a forecast hour. The retrieval time records when the response arrived. The endpoint does not report the original model run time.
+
+Choose a preset or **Coordinates…** for each point. Use decimal degrees with negative values for west and south. **Compare latest forecast** sends both coordinate pairs directly to Open-Meteo in a single request for the next 48 hourly values starting with the current UTC hour. It omits credentials and referrer. Coordinates stay out of the page address and browser storage. Open-Meteo can retain request logs including coordinates under its [privacy terms](https://open-meteo.com/en/terms). The external JSON link repeats the request and can return newer data. Save the JSON or CSV locally to keep exactly what you saw.
+
+- The [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api) serves [NOAA NCEP GFS Wave](https://www.nco.ncep.noaa.gov/pmb/products/gfs/#GFSwave) on a global 0.25° grid. Open-Meteo lists six-hour model updates. CoolCode only requests updates on demand. This non-commercial use requires no key or registration. The [free service](https://open-meteo.com/en/terms) is rate limited. Data are credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). CoolCode matches, charts and subtracts values. No navigation advice is provided.
+- The [example request](https://marine-api.open-meteo.com/v1/marine?latitude=49,44&longitude=-126.5,-63&hourly=wave_height,wave_period,wave_direction&forecast_hours=48&models=ncep_gfswave025) fixes the same model for both sites. Use the response order and location_id (first defaults to 0), latitude, longitude and hourly.time in UTC to locate each value. The selected grid can differ from the requested point. Hourly wave_height is significant wave height in metres. `wave_period` is in seconds and `wave_direction` gives degrees clockwise from north, pointing to where waves come from.
+- The table subtracts B from A at each matching time. Largest difference takes the earliest maximum absolute difference among paired heights. Missing heights break lines and leave CSV cells empty. If both points map to one cell or no paired heights are available, the shortcut is disabled. For additional analysis join by model, retrieval, grid and forecast UTC hour. Buoy observations and monthly ocean estimates have different time and spatial coverage.
+- Reuse the request, validation and comparison logic in `web/wave-model.mjs`. The example is a fixed teaching record. Failed, incomplete or rate-limited API requests leave the previous chart and its date intact.
 
 ## World ocean
 
@@ -34,6 +45,8 @@ The [Copernicus Marine product](https://data.marine.copernicus.eu/product/INSITU
 - The offline build publishes daily result pages under `/records/` and a project sitemap from the same saved data as the explorer.
 
 ## Expand or customize
+
+Edit `PLACES` in `web/wave-config.mjs` for more wave shortcuts, for example `{name: "South of Iceland", lat: 61, lon: -20}`. The first two supply the initial form selections. The saved example keeps its actual coordinates even when the list changes. `HOURS` sets the live hourly window and `TIMEOUT_MS` limits waiting. Keep `MODEL` and the documented source, variables, units, attribution and tests in agreement. Changing the default duration also requires updating the guide. No scheduled task or secret is involved. To replace the teaching example, compare the points, use **Save this forecast JSON**, review its request, date, grid positions, units and hour counts, and replace `web/data/wave-example.json`. Revise the worked figures and tests for the new capture. Run the tests, build and publish steps below.
 
 Edit `EXAMPLES` in `web/world-config.mjs` to change the shortcut names and coordinates. Any covered point works without changing that file. Update `VERSION` if Copernicus retires the published layer, verify available dates, units and depths against GetCapabilities, and update the browser fixture. The online map reads published months on each visit. No Worker, scheduled job or secret is needed.
 

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>Ocean Observatory · Canadian sensors and world ocean maps · CoolCode</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./tabs.mjs"></script>
+  <title>Ocean Observatory · Ocean sensors, world maps and wave forecasts · CoolCode</title>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./tabs.mjs?v=2"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -16,9 +16,11 @@
     <nav class="views" aria-label="Ocean data">
       <a id="canada-link" href="./" aria-current="page">Canadian sensors</a>
       <a id="world-link" href="?view=world">World ocean</a>
+      <a id="waves-link" href="?view=waves">Wave forecasts</a>
     </nav>
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
+    <noscript>Enable JavaScript for interactive charts. For wave forecasts, choose two offshore points in the <a href="https://open-meteo.com/en/docs/marine-weather-api">Open-Meteo Marine API</a> or read the <a href="./data/wave-example.json">saved example</a>.</noscript>
     <div id="canada">
     <p id="retrieved" role="status">Loading the published observations…</p>
     <p><a href="#inspect">See a sensor chart</a> · <a href="./records/">Daily summaries</a></p>
@@ -109,6 +111,80 @@
       <aside aria-label="World ocean source">
         <p>These monthly estimates combine ocean observations across an area. A point can differ from a nearby sensor, especially near shore. Practical salinity uses the unitless PSS-78 scale. Grey includes land and areas without data at this depth. Map colours stop at the legend limits. Point values retain the full range.</p>
         <p>Generated using E.U. Copernicus Marine Service Information. <a href="https://doi.org/10.48670/moi-00037" referrerpolicy="no-referrer">DOI 10.48670/moi-00037</a> · <a href="https://data.marine.copernicus.eu/product/INSITU_GLO_PHY_TS_OA_NRT_013_002/description" referrerpolicy="no-referrer">Source and methods</a></p>
+      </aside>
+    </div>
+    <div id="waves" hidden>
+      <section aria-labelledby="wave-title">
+        <h2 id="wave-title">Which coast has higher waves?</h2>
+        <form id="wave-form">
+          <fieldset id="wave-fields" disabled>
+            <legend>Select two offshore points</legend>
+            <div class="wave-places">
+              <div>
+                <label for="wave-a">Point A</label>
+                <select id="wave-a"></select>
+                <div id="custom-a" class="wave-custom" hidden>
+                  <label>Latitude A<input type="number" id="lat-a" min="-90" max="90" step="any" required></label>
+                  <label>Longitude A<input type="number" id="lon-a" min="-180" max="180" step="any" required></label>
+                </div>
+              </div>
+              <div>
+                <label for="wave-b">Point B</label>
+                <select id="wave-b"></select>
+                <div id="custom-b" class="wave-custom" hidden>
+                  <label>Latitude B<input type="number" id="lat-b" min="-90" max="90" step="any" required></label>
+                  <label>Longitude B<input type="number" id="lon-b" min="-180" max="180" step="any" required></label>
+                </div>
+              </div>
+            </div>
+            <small id="wave-hint" hidden>Enter decimal degrees. Use negative numbers for south or west.</small>
+            <div class="actions">
+              <button id="wave-load">Compare latest forecast</button>
+              <small>Comparing sends both points to <a href="https://open-meteo.com/en/terms" referrerpolicy="no-referrer">Open-Meteo</a>.</small>
+            </div>
+          </fieldset>
+        </form>
+        <p id="wave-status" role="status">Opening the saved forecast…</p>
+        <figure id="wave-result" hidden>
+          <figcaption id="wave-caption">
+            <span>Significant wave height (m)</span>
+            <span id="wave-range"></span>
+          </figcaption>
+          <div class="wave-panel">
+            <div class="wave-places">
+              <div><strong id="wave-name-a"></strong><span id="height-a"></span><small id="period-a"></small></div>
+              <div><strong id="wave-name-b"></strong><span id="height-b"></span><small id="period-b"></small></div>
+            </div>
+            <canvas role="img" id="wave-chart" aria-labelledby="wave-caption" aria-describedby="wave-selected wave-method"></canvas>
+            <div class="reading">
+              <output id="wave-selected" for="wave-hour"></output>
+              <button type="button" id="wave-gap">Largest difference</button>
+            </div>
+            <label for="wave-hour">Tap the chart or move through the forecast hours</label>
+            <input id="wave-hour" type="range" min="0" step="1" value="0">
+          </div>
+          <p id="wave-grid"></p>
+          <p id="wave-method">Each point shows a model estimate. Significant height approximates the average height of the highest third of waves. Individual waves can be higher. Period is the time between waves. Direction is where they come from, clockwise from north. Largest difference finds the first hour with the greatest absolute gap between the two heights. Gaps in a line mean missing heights.</p>
+          <div class="actions">
+            <a id="wave-row-link" href="#wave-table">See selected hour</a>
+            <a id="wave-original" referrerpolicy="no-referrer">Saved forecast JSON</a>
+            <a id="wave-json" hidden>Save this forecast JSON</a>
+            <button type="button" id="wave-download">Download CSV</button>
+          </div>
+          <details id="wave-details">
+            <summary>All forecast hours</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Hourly forecast by point">
+              <table id="wave-table">
+                <thead><tr><th>UTC</th><th>A (m)</th><th>B (m)</th><th>A − B (m)</th></tr></thead>
+                <tbody id="wave-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </section>
+      <aside aria-label="Wave forecast source">
+        <p>For exploration only. Coastal detail can be lost in the 0.25° grid. Use official marine forecasts and warnings for navigation.</p>
+        <p><a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/#GFSwave" referrerpolicy="no-referrer">NOAA NCEP GFS Wave</a> via the <a href="https://open-meteo.com/en/docs/marine-weather-api" referrerpolicy="no-referrer">Open-Meteo Marine API</a> · <a href="https://creativecommons.org/licenses/by/4.0/" referrerpolicy="no-referrer">CC BY 4.0</a>. CoolCode pairs the hourly values, plots them and calculates differences. The source fields are wave_height, wave_period and wave_direction.</p>
       </aside>
     </div>
   </main>
