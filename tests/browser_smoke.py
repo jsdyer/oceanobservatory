@@ -33,10 +33,53 @@ def main():
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 exercise_world(page, screenshots)
                 exercise_waves(page, screenshots)
+                exercise_history(page, screenshots)
                 assert not errors, errors
                 browser.close()
         finally:
             server.shutdown()
+
+
+def exercise_history(page, screenshots):
+    """All controls read the same 1° data files as the deployed map."""
+    page.click("#memory-link")
+    page.locator("#atlas-temp").filter(has_text="+2.613").wait_for()
+    assert "+0.654" in page.inner_text("#atlas-salt")
+    assert "1955" in page.inner_text("#atlas-where")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=str(screenshots / "history-mobile.png"), full_page=True)
+    page.select_option("#atlas-place","1")
+    assert "+0.811" in page.inner_text("#atlas-temp")
+    page.click("#atlas-salt")
+    page.select_option("#atlas-month","7")
+    page.select_option("#atlas-depth","100")
+    page.select_option("#atlas-start","2")
+    page.select_option("#atlas-end","4")
+    page.locator("#atlas-where").filter(has_text="July · 100 m").wait_for()
+    assert page.locator("#atlas-salt").get_attribute("aria-pressed")=="true"
+    page.click("#atlas-row")
+    assert page.locator("#atlas-rows tr").count()==7
+    assert "woa23_5564_s07an01" in page.locator("#atlas-rows tr:first-child a").last.get_attribute("href")
+    with page.expect_download() as dl:
+        page.click("#atlas-csv")
+    assert "49.5,-128.5,100,July" in Path(dl.value.path()).read_text()
+    url=page.url
+    assert url==page.locator("#atlas-share").evaluate("a=>a.href")
+    page.click("#canada-link")
+    page.click("#memory-link")
+    assert page.url==url
+    page.set_viewport_size({"width":1280,"height":860})
+    page.reload()
+    page.locator("#atlas-where").filter(has_text="1975–1984 to 1995–2004").wait_for()
+    page.screenshot(path=str(screenshots / "history-desktop.png"), full_page=True)
+    page.fill("#atlas-lat","50.5")
+    page.fill("#atlas-lon","-112.5")
+    page.click("#atlas-coords button")
+    assert "No pair" in page.inner_text("#atlas-where")
+    box=page.locator("#atlas-map").bounding_box()
+    page.mouse.click(box["x"]+box["width"]*0.15,box["y"]+box["height"]*0.5)
+    assert "No pair" not in page.inner_text("#atlas-where")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def exercise_waves(page, screenshots):

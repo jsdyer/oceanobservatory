@@ -1,7 +1,7 @@
 {
   "id": "oceanobservatory",
   "title": "Ocean Observatory",
-  "description": "Explore Canadian ocean sensors, map monthly temperature and salinity worldwide or compare wave forecasts at two offshore points.",
+  "description": "Explore Canadian sensors, compare ocean temperature and salinity since 1955, map recent conditions or check offshore wave forecasts.",
   "category": "explorers",
   "tags": [
     "ocean",
@@ -22,7 +22,10 @@
     "wave height",
     "Open-Meteo Marine",
     "NOAA GFS Wave",
-    "wave forecasts"
+    "wave forecasts",
+    "ocean history",
+    "World Ocean Atlas",
+    "ocean climate"
   ],
   "icon": "map",
   "url": "/oceanobservatory/",
@@ -31,6 +34,6 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Historical Ocean Networks Canada readings, monthly Copernicus Marine estimates at 1 m and 100 m, and NOAA GFS Wave forecasts on request via Open-Meteo."
+    "detail": "Ocean Networks Canada readings, NOAA World Ocean Atlas 1955–2022 means, recent Copernicus Marine monthly estimates and NOAA wave forecasts via Open-Meteo."
   }
 }

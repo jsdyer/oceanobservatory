@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>Ocean Observatory · Ocean sensors, world maps and wave forecasts · CoolCode</title>
+  <title>Ocean Observatory · Ocean maps since 1955, sensors and wave forecasts · CoolCode</title>
   <link rel="stylesheet" href="./style.css?v=4">
-  <script type="module" src="./tabs.mjs?v=2"></script>
+  <link rel="stylesheet" href="./atlas.css">
+  <script type="module" src="./tabs.mjs?v=3"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -16,6 +17,7 @@
     <nav class="views" aria-label="Ocean data">
       <a id="canada-link" href="./" aria-current="page">Canadian sensors</a>
       <a id="world-link" href="?view=world">World ocean</a>
+      <a id="memory-link" href="?view=memory">Ocean history</a>
       <a id="waves-link" href="?view=waves">Wave forecasts</a>
     </nav>
     <p class="intro">{{DESCRIPTION}}</p>
@@ -111,6 +113,75 @@
       <aside aria-label="World ocean source">
         <p>These monthly estimates combine ocean observations across an area. A point can differ from a nearby sensor, especially near shore. Practical salinity uses the unitless PSS-78 scale. Grey includes land and areas without data at this depth. Map colours stop at the legend limits. Point values retain the full range.</p>
         <p>Generated using E.U. Copernicus Marine Service Information. <a href="https://doi.org/10.48670/moi-00037" referrerpolicy="no-referrer">DOI 10.48670/moi-00037</a> · <a href="https://data.marine.copernicus.eu/product/INSITU_GLO_PHY_TS_OA_NRT_013_002/description" referrerpolicy="no-referrer">Source and methods</a></p>
+      </aside>
+    </div>
+    <div id="memory" hidden>
+      <section aria-labelledby="atlas-title">
+        <h2 id="atlas-title">How has the ocean changed since 1955?</h2>
+        <p>Compare two periods from NOAA’s World Ocean Atlas. Choose a month or the full year, then tap a location to see the local history.</p>
+        <div class="atlas-controls">
+          <label>Earlier period<select id="atlas-start"></select></label>
+          <label>Later period<select id="atlas-end"></select></label>
+          <label>Time of year<select id="atlas-month"></select></label>
+          <label>Depth<select id="atlas-depth"></select></label>
+        </div>
+        <div class="atlas-shortcuts">
+          <label>Explore a location<select id="atlas-place"></select></label>
+          <span>Or select a point on the map below.</span>
+        </div>
+        <p id="atlas-status" role="status">Loading the atlas…</p>
+        <button id="atlas-retry" hidden>Try again</button>
+        <div id="atlas-results" hidden>
+          <div class="atlas-stage">
+            <div class="atlas-pair">
+              <button id="atlas-temp" aria-pressed="true">Temperature<strong></strong><small></small></button>
+              <button id="atlas-salt" aria-pressed="false">Practical salinity<strong></strong><small></small></button>
+            </div>
+            <p id="atlas-where" aria-live="polite"></p>
+            <div class="atlas-panels">
+              <figure>
+                <figcaption id="atlas-map-label"></figcaption>
+                <div id="atlas-frame">
+                  <canvas id="atlas-map" width="360" height="180" role="img" aria-labelledby="atlas-map-label" aria-describedby="atlas-legend atlas-where"></canvas>
+                  <span id="atlas-marker" aria-hidden="true"></span>
+                </div>
+                <div id="atlas-legend">
+                  <div><span id="atlas-low"></span><span>0</span><span id="atlas-high"></span></div>
+                  <small>Grey marks land or missing estimates. Colours stop at the scale limits.</small>
+                </div>
+              </figure>
+              <figure>
+                <figcaption id="atlas-chart-label"></figcaption>
+                <canvas id="atlas-chart" role="img" aria-labelledby="atlas-chart-label" aria-describedby="atlas-where atlas-table-note"></canvas>
+                <small>Dots show period means. The two highlighted periods determine the map. <a id="atlas-row" href="#atlas-table">See the numbers</a>.</small>
+              </figure>
+            </div>
+          </div>
+          <form id="atlas-coords">
+            <label>Latitude<input id="atlas-lat" type="number" min="-90" max="90" step="any" required></label>
+            <label>Longitude<input id="atlas-lon" type="number" min="-180" max="180" step="any" required></label>
+            <button>Inspect point</button>
+          </form>
+          <small>Enter negative values for south or west. Each point snaps to the centre of a 1° cell. The page URL includes your selected cell. Calculations run in your browser.</small>
+          <div class="actions">
+            <a id="atlas-share">Link to this comparison</a>
+            <button id="atlas-csv" type="button">Download CSV</button>
+          </div>
+          <details id="atlas-table">
+            <summary>All periods and original NOAA files</summary>
+            <p id="atlas-table-note"></p>
+            <table>
+              <thead><tr><th>Period</th><th>Temp. (°C)</th><th>Salinity</th></tr></thead>
+              <tbody id="atlas-rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </section>
+      <aside>
+        <strong>Reading the atlas</strong>
+        <p>These are NOAA’s estimates from ocean profiles, interpolated across space. For January the atlas combines Januaries within each period. Annual uses NOAA’s annual field. The final period covers eight years. Differences subtract the earlier mean from the later one.</p>
+        <p>Practical salinity is on the unitless PSS-78 scale. Positive values on the salinity map mean saltier water. Sampling varies over time, especially in ice-covered waters. Changes at one cell may reflect sampling and interpolation. This comparison cannot establish a local trend on its own.</p>
+        <p>Source · <a href="https://www.ncei.noaa.gov/access/world-ocean-atlas-2023/" referrerpolicy="no-referrer">NOAA NCEI World Ocean Atlas 2023</a> · <a href="./data/atlas/index.json">Data manifest</a> · 1955–2022. This historical edition is separate from the recent Copernicus estimates on World ocean.</p>
       </aside>
     </div>
     <div id="waves" hidden>

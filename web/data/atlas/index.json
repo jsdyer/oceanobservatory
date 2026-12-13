@@ -1,0 +1,1013 @@
+{
+  "edition": "World Ocean Atlas 2023",
+  "periods": [
+    [
+      "5564",
+      1955,
+      1964
+    ],
+    [
+      "6574",
+      1965,
+      1974
+    ],
+    [
+      "7584",
+      1975,
+      1984
+    ],
+    [
+      "8594",
+      1985,
+      1994
+    ],
+    [
+      "95A4",
+      1995,
+      2004
+    ],
+    [
+      "A5B4",
+      2005,
+      2014
+    ],
+    [
+      "B5C2",
+      2015,
+      2022
+    ]
+  ],
+  "fields": [
+    "temperature",
+    "salinity"
+  ],
+  "depths": [
+    0,
+    100,
+    500
+  ],
+  "months": {
+    "0": {
+      "files": {
+        "0": {
+          "file": "00-0.bin",
+          "sha256": "eccd8adb698b45424cfe8f5ecf7ec4c89d3bec700c0167c7a295a1ab9f055862"
+        },
+        "100": {
+          "file": "00-100.bin",
+          "sha256": "c58ef2352a64fb2d50f19c72529b732ff0cc3ae69cfa85b1a588b33bf44ca8f9"
+        },
+        "500": {
+          "file": "00-500.bin",
+          "sha256": "a310b9d2c3acd38313813e7de2e27ba44d760c0a1a6a720915693244c028c8c1"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t00an01.csv.gz",
+          "sha256": "0f018e75bba8b3e84c0d08a322305f0fdde6c85951ffe62407e0de21770c65fe"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s00an01.csv.gz",
+          "sha256": "491012f7f320398b69c18fa46617a1bf2693e5bf7eea04d0ef97f033633c9fd4"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t00an01.csv.gz",
+          "sha256": "ba5b280a436fa06bf9ae501452a84248bc492402aac674bd2205b22b3d0a0dac"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s00an01.csv.gz",
+          "sha256": "9619f0442672a679c1ee8fad0477d62f0ab2ebe85f904011db7a010a2e326ddc"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t00an01.csv.gz",
+          "sha256": "162ac53fca43c0a65c5d42c52d3d32b2d1fe5c949c472f987bbe751c34e75864"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s00an01.csv.gz",
+          "sha256": "de2d188443acb1023508de54e993a5b57ddb4c46e4ee7cd7c6331a87a52f5aa5"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t00an01.csv.gz",
+          "sha256": "60d4c70459898f6832618b6fad6628256b8b2783fb667b9ff655ab4a9966024b"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s00an01.csv.gz",
+          "sha256": "52543a1d1e3b56fcedebe5d6ff592db9df884d1d2138598590fe5845b90b6d8b"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t00an01.csv.gz",
+          "sha256": "1fe9d5dc265b2fbe4b78970f78b63afe5a5ef96ca27daa11898729a9c0c26532"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s00an01.csv.gz",
+          "sha256": "c1a570097c057ad9caa7f7a15db81118f8d2b0296de4cfe5c5738575356c8bfa"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t00an01.csv.gz",
+          "sha256": "1e3712815d404e30d9c38ed651c4f73a4410098accbc34306f66323403341344"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s00an01.csv.gz",
+          "sha256": "c70ea0a8bc2a7cd890d9bc50abd57da661e9f899a3303d688f63b40d4844ccf8"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t00an01.csv.gz",
+          "sha256": "b3f18cfc67db5cc8cdd5bc12b3381697f308cf89cf43337b148778c28b657f44"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s00an01.csv.gz",
+          "sha256": "a66d945ba1015e7475903705c40b06e268254b158d1f78b8396309450b5a4c10"
+        }
+      ]
+    },
+    "1": {
+      "files": {
+        "0": {
+          "file": "01-0.bin",
+          "sha256": "405746eb52e1deaf347649ab0d0127fb245c40154a9d3d19437d9d933d14b5a0"
+        },
+        "100": {
+          "file": "01-100.bin",
+          "sha256": "af9d1caf4d036064afdc177c180b7a85e16409f13dab525dc9cc822daed26b70"
+        },
+        "500": {
+          "file": "01-500.bin",
+          "sha256": "238c08d87e5918494f80c2ac27579956c6ff84014145ff7159d15e2094be815e"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t01an01.csv.gz",
+          "sha256": "e9ab379863ae4a5166384fd2d4fede9b1372caa81080da073cbc714b7044d733"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s01an01.csv.gz",
+          "sha256": "f4fe4d5102cdc65371e6be911befae3789a9b06a782d437c56405db9abcc00de"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t01an01.csv.gz",
+          "sha256": "ae49b227759828a3fd5fb1c83ac8c46f482e78d4c78d8892685df6d0bf370b77"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s01an01.csv.gz",
+          "sha256": "e90a64b36399e10a17e5bfa78b40f37adb106375314a4828320a7a989cc98c6e"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t01an01.csv.gz",
+          "sha256": "30b2bf7ee268fd2503dff2c35e45cbdbf4ad064dea16a0f23946e28c97500d6b"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s01an01.csv.gz",
+          "sha256": "9fb7c96ff96cda4ce6bd1c8fdf91fcacc33c98ac846894385d6139be40d9c2d7"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t01an01.csv.gz",
+          "sha256": "fda99bec635d6d05953a10f83cc2133f0443f0fe3b30b60afef88155bedd42ee"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s01an01.csv.gz",
+          "sha256": "f115fbe21ad2a28ceff82220422958d26033c5f4cff3d618be33e3c92737060e"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t01an01.csv.gz",
+          "sha256": "9b0ce1c1124003035366a179ecd98f503b276144b424401fdedcb8818d3f63c8"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s01an01.csv.gz",
+          "sha256": "0ef804dfa19b5e4aeb17eec9501ced17bc42e828bba30d3d20ac1bb211e25782"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t01an01.csv.gz",
+          "sha256": "b43efcbe156e9993984fca56e081152bb57bbfc741dee5c69a717be36ed6877d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s01an01.csv.gz",
+          "sha256": "dec547ea7a9d4a93642133266e1d9d8930324374d56ec1906120e855f95bbde2"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t01an01.csv.gz",
+          "sha256": "9402d2da89cdce28555d5624893b7a3a539709391e37ccea9a7c7f9eb5db9d5c"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s01an01.csv.gz",
+          "sha256": "116387602eca47649ac65adccbe9e267ec7dd52985ab6e87a49ca3c7fde0d3dc"
+        }
+      ]
+    },
+    "2": {
+      "files": {
+        "0": {
+          "file": "02-0.bin",
+          "sha256": "bb8eabbd59ea46d5b8a74a8a26afbbe6e9cd77a52c36c9060f2b3f3d8689e587"
+        },
+        "100": {
+          "file": "02-100.bin",
+          "sha256": "937619682690bbc1f609583da31bb7a8b7d9ec1156ac6dec73a6445add645b61"
+        },
+        "500": {
+          "file": "02-500.bin",
+          "sha256": "1a2259915a06f3f8b1768a3bc6b19732542b3de649e9a8b9c3033058db6451f1"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t02an01.csv.gz",
+          "sha256": "50fdf2156bd04853b45bd7f60c7fb438e06ff354b568fe31e5dffbe52db6759d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s02an01.csv.gz",
+          "sha256": "389da91bedcd2c97505738900b5eb60b97e3313f15d2a82f5b73fa9a50bd4d60"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t02an01.csv.gz",
+          "sha256": "4ebe5f1a58e9a5e9f92d72d262a161d94d3967fa9b148015fad90e6af908e187"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s02an01.csv.gz",
+          "sha256": "e577b28f18836d3ebcef19c69edc92323d57b45146c62eb90c10a39b7840430d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t02an01.csv.gz",
+          "sha256": "493dec86dcc8462494cc4e27142802e4b3f6a699bd0c2343da34f7168f0d4308"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s02an01.csv.gz",
+          "sha256": "86b670026b25050faf6933e6757a8d3c73604fa50bf368532e69b433001ad2ad"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t02an01.csv.gz",
+          "sha256": "41d9f4c2abbffd7bfb38acc1d9a29f68a33707ba8ea3e4a25ef32745771b3c4d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s02an01.csv.gz",
+          "sha256": "35583b94a4107770db58587ca8e4c4a396ffec33165857765b2a1161ee5e4b6f"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t02an01.csv.gz",
+          "sha256": "03abd0b66d2abedfeac8b48b8ca253a2460a293289df795d366c2cdc51381053"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s02an01.csv.gz",
+          "sha256": "47b570b4354b046eb096763e4f8b990e6f2959527ad57803cc6926e30a0c2d87"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t02an01.csv.gz",
+          "sha256": "2e7146cd7beadc532d195a34e58588f362443d8245af0a2731c84e0260411af8"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s02an01.csv.gz",
+          "sha256": "c7d611db33d6aa410fb9d85e05afe066eefd7615012d1acae7092a60013c0362"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t02an01.csv.gz",
+          "sha256": "d36fe208c6ebc9db4cd68aa72451b431936bedd84b13e1b2e3c5ddc910f6c0d6"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s02an01.csv.gz",
+          "sha256": "25754bc8dc89ab5ef3ab12292d60acf755a0db7ca8bde0bdb39f27a5edf7b6ed"
+        }
+      ]
+    },
+    "3": {
+      "files": {
+        "0": {
+          "file": "03-0.bin",
+          "sha256": "76ada98697069a56ad8fb186ec714f7ce017ce43001304904f31042acd5aee09"
+        },
+        "100": {
+          "file": "03-100.bin",
+          "sha256": "7a4cd3ef677b8267e2d139a3c9d321440cb63b70f8660a013779dc338df6bce1"
+        },
+        "500": {
+          "file": "03-500.bin",
+          "sha256": "c0ef3ea75b75bc73f9712879de858d36311aba0f8579e3fda0658dab5b4cbaec"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t03an01.csv.gz",
+          "sha256": "07864eaae6cfbaec147f977c902a5054d58ae826b9bdf2204c4e64e4172a6cd0"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s03an01.csv.gz",
+          "sha256": "2b2fa5ecc51e2bb84e7ae14301ea422e707bb38e2b325274413e2f5047a7a005"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t03an01.csv.gz",
+          "sha256": "ead828869ab712117cf7e6dc6e8d7928f413af8d9c8d56199aaa81c260aadd2a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s03an01.csv.gz",
+          "sha256": "ad3865a41e367d368ff6b90b7c5336d08bee063ac6b56e0f97e7d3d212b6fc61"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t03an01.csv.gz",
+          "sha256": "aafe1eb48a0e83df8fa76cc0bf13f7a64e7fd4efeb640abb3091900e4c588260"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s03an01.csv.gz",
+          "sha256": "6adf5f68bdec986e79704ca44b22ed40a6873f5891c06b78fa665b2e33a230d0"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t03an01.csv.gz",
+          "sha256": "c32785fc7846a0546c48291136e8210f8e3904ae78c54cc0343a6c700513d27c"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s03an01.csv.gz",
+          "sha256": "dbe494a9a152f9423b2688ef9699fcdad25acf7707e921f4d8bba7c17bb60f4f"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t03an01.csv.gz",
+          "sha256": "4884c9e6f903c09b7adc316c1710148f7912e7906cbdc49c617ee22580e1313d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s03an01.csv.gz",
+          "sha256": "d4df239dc6b1f71c66787318a106aefe4227d569468297594e0ccc28704b48f3"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t03an01.csv.gz",
+          "sha256": "927b6a64e7fc88559ed094b9b1c8a782f0b5b4b16aaea135223dd2898e4a0219"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s03an01.csv.gz",
+          "sha256": "6f276daa73a513778a14c55c9f38e49d46e9e7cfbb13006b7b300f20f2953599"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t03an01.csv.gz",
+          "sha256": "7967f51139a5b288e28f831e6bb30080a6729f5df59dade3f66a79c7c0026af9"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s03an01.csv.gz",
+          "sha256": "570aa8b613c946e306ea0a31fd883bd2d6954b9326ac4fe10d50883cb71f23ba"
+        }
+      ]
+    },
+    "4": {
+      "files": {
+        "0": {
+          "file": "04-0.bin",
+          "sha256": "b5f20fe3bdfa246f8b97eefcf663bf5a8442a7d31e7815462e4b93dbe390f34b"
+        },
+        "100": {
+          "file": "04-100.bin",
+          "sha256": "9025a0ca68da2876f29c61ab05f11c6fcc7373b61529432107eb5a909efaf9f9"
+        },
+        "500": {
+          "file": "04-500.bin",
+          "sha256": "ed03e7da95f73ecd70d9b6d5386e99fce71bddf898b98bc9b34af23429b79047"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t04an01.csv.gz",
+          "sha256": "d74fab73e8156a31531075216c508485a2deea5f3875aeea35a0175fa02cbfa2"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s04an01.csv.gz",
+          "sha256": "abd641de4d0c863a750a99c4154a47ca03b34a1aa5466e70746ed0afb5a6bfc4"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t04an01.csv.gz",
+          "sha256": "fcd2c2b126066e52a7d41c1bd65b7109d0fbdc5641196ac67e06f8312ac0795f"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s04an01.csv.gz",
+          "sha256": "3c07365b6f94de62e89ad74a9288c26fc534b708c9cac9415a7fa53d221bb98b"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t04an01.csv.gz",
+          "sha256": "1bc69ab0fc2e0675e1854701aef86cdeea3f899675866bf036a892b2ce38153c"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s04an01.csv.gz",
+          "sha256": "290e0e058b1690e6ca49452569a9251cee0553e12b8764bc59514cbe86eebce9"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t04an01.csv.gz",
+          "sha256": "c5a2f12e4e0169a4668365a92bed5a94729064c08c5f4ad0ad6cc5c957e9a965"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s04an01.csv.gz",
+          "sha256": "b4d7f3d1570ef463481fe30eb318e1a5b70cc3cd3c1710f0b9e6e6265d9d1b00"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t04an01.csv.gz",
+          "sha256": "0fa03f7b116b1b8546c8c8e115a2e5bc30919c49f31c3dd39c82fcaeab59288a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s04an01.csv.gz",
+          "sha256": "a85e46b958509127ede0ccb68120fa5b5fd4fd22d676fe6d30b05894455ae1a1"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t04an01.csv.gz",
+          "sha256": "63af2152e6f52fbb3caf261b025e494cb4175b30904d55c6a3cc4f494fed9f54"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s04an01.csv.gz",
+          "sha256": "c604d348f841f89931f1836885ec1481ea1228baa34836ff017205a2a8808cb5"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t04an01.csv.gz",
+          "sha256": "44a9a9a61dccd3668c106ccee8ed15a2b6436b89b05d91dfe38d34a434d40b09"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s04an01.csv.gz",
+          "sha256": "f24c15507c9f06b9c97459be90dd40df6b7a3f7125418dfd795c9e04eaeee848"
+        }
+      ]
+    },
+    "5": {
+      "files": {
+        "0": {
+          "file": "05-0.bin",
+          "sha256": "edf09c64aab99ead2243ddb0b08179c026faa7c1253dda46f3f859862700c83b"
+        },
+        "100": {
+          "file": "05-100.bin",
+          "sha256": "484cadd17165a24a92c8dd8081484c516cb00f7cc6387a8b619ed2af74205078"
+        },
+        "500": {
+          "file": "05-500.bin",
+          "sha256": "2cffd72d46592cacc8b182a67f7a80b0b26d9fe1f2b3bb3c8d81ab1784a0cf26"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t05an01.csv.gz",
+          "sha256": "2c4c7147d564368a11d91171fef4c09de41398c885561164864de02fe9864d74"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s05an01.csv.gz",
+          "sha256": "e01e6cd65ba5582f0511d83f2ac467a2cdd084a4b8c3f9c1d0501fe4fe9d60f5"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t05an01.csv.gz",
+          "sha256": "eb02d671970c13a8247a9dd1b0f92d322141a0fb4383ab9504179ead24c1d4de"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s05an01.csv.gz",
+          "sha256": "9c77621729ef2f975eb51653b13c0aaabe0af92958501f7af2bd17130aeb04e1"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t05an01.csv.gz",
+          "sha256": "8fc8251e95ceac68e06370f1fd12be92463213d26f961b1b601efa47ebcecc59"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s05an01.csv.gz",
+          "sha256": "42546153e0def3900b52f67ec96fb4b2a0fe304a59b46cf5ddaaba7ae57c28db"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t05an01.csv.gz",
+          "sha256": "9a1be057937b3ab8239667b4662e3066b36181a433e67850e01a4efdd061edf1"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s05an01.csv.gz",
+          "sha256": "14e09b4da337762ad37a1ee5a085823d275fc37fed4985337f4e5804a58c8c11"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t05an01.csv.gz",
+          "sha256": "d6e9c61cdfe7ea4f7ffcfd4e4423bbb16c9de6c1fde7f993cefa7167b35a8ded"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s05an01.csv.gz",
+          "sha256": "2bade852298d9f3c11963140bed35ba4ea7d9df5c512819280ccdba85408cfea"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t05an01.csv.gz",
+          "sha256": "be6239c54f9a417771bef9172f0e64bff5d7c95ddaff5101b21711fa400d85a3"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s05an01.csv.gz",
+          "sha256": "367f79761902e50669e096c92bd9888641251b8e9e8183e51fcc74ec5da97e91"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t05an01.csv.gz",
+          "sha256": "ad3f731eaba3cb92a95baeec421409287e108550e24dae7b752724c5c13e7412"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s05an01.csv.gz",
+          "sha256": "bd0379e555cf304706a8413a77b1bc41744251f5ee9cbeeb26f651d3a8209d41"
+        }
+      ]
+    },
+    "6": {
+      "files": {
+        "0": {
+          "file": "06-0.bin",
+          "sha256": "141c2d51aaf7257e83c1fc5cc3e75b9e90714d34e9580fc80a24e1a609d1785e"
+        },
+        "100": {
+          "file": "06-100.bin",
+          "sha256": "130964d33b74c390a1581369cc9ac3e5f528d16b8f2e137e653f10ef66af5ddd"
+        },
+        "500": {
+          "file": "06-500.bin",
+          "sha256": "c9f8142d786c55608d6b06e88e50d0cf55003d63b7e8d0237d3e85beb5bd7fc2"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t06an01.csv.gz",
+          "sha256": "2c502832f8c7625d2d8902eceb09c544a8fe813aaf21e7ee8f645da9d687cc25"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s06an01.csv.gz",
+          "sha256": "659d953f2020bbe073966be60e0117fccd325f78fd83fa3b13ff49b48d7b647d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t06an01.csv.gz",
+          "sha256": "3e6e881e9b255243dc0e6edc64a9a16e9cd7a1e733e6f2fe755cbc61e6be4fd5"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s06an01.csv.gz",
+          "sha256": "58fb920e2f43e62f71b30316497e38528ad84ccec0e1e5e6d5ddd11a3d59eb5d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t06an01.csv.gz",
+          "sha256": "46f4d260880caca0eb8db67a4ffcd7f36be2bdd463bff2f0c468e4cc92028c2a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s06an01.csv.gz",
+          "sha256": "86a3df583a6fd1eaef8c31c2012b2c63bf78ffe50419098314d12ff5d76355d2"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t06an01.csv.gz",
+          "sha256": "8abd8d0d61b4edc48e2d7192f0fbc2bae8ee44b83f2d57463b19f7b24e4e5770"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s06an01.csv.gz",
+          "sha256": "f404c5e7a1d3b2e66056b3da8fd9ebfbce5457a1c11d6eb93022735c31ebf88e"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t06an01.csv.gz",
+          "sha256": "a2cbee5a36493b21bd7fe03610a1894fba6468cac1b434be22ff1bf62f837340"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s06an01.csv.gz",
+          "sha256": "8b46bd94d1f7c0e85458f8b7ac647fc0e2fe5e624ca79fe0c8364a43ab02b200"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t06an01.csv.gz",
+          "sha256": "46d891273f4dd0ff0c830273d29efb81c40a20ef5fb5b806b8e0edac4a6dae61"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s06an01.csv.gz",
+          "sha256": "da57b26e62cbb71e6ce63408371b10af724c6f1ded3cd93fcbca66701a9a4c62"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t06an01.csv.gz",
+          "sha256": "1f7528c53e0d679f032ff30eded476e19f57b5e6b83b1a6e994a7fca9bf8290f"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s06an01.csv.gz",
+          "sha256": "1d70e52403078a3780b905c43fcea4f4cd1952f24d43f01d6bb3afa7844cca19"
+        }
+      ]
+    },
+    "7": {
+      "files": {
+        "0": {
+          "file": "07-0.bin",
+          "sha256": "7b8447be6e09a2e0e680be39ed937346787895c73644d413b77ad7eb8a61bd9b"
+        },
+        "100": {
+          "file": "07-100.bin",
+          "sha256": "51d034d9ade56648c64318394a375fbf747cb269572496d779e08fbd99850825"
+        },
+        "500": {
+          "file": "07-500.bin",
+          "sha256": "6b980adb24165d155b1f5a7cf8edf06997a4494dbbe4ccb69e7043b4c9ddc956"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t07an01.csv.gz",
+          "sha256": "82259c53b14def397331f32b76e51e0a383de73a2245fd327452d0e18a10b26d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s07an01.csv.gz",
+          "sha256": "1165e7eec128805105df6726c3f8a7e5f80a64f46069640e16f957558d213558"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t07an01.csv.gz",
+          "sha256": "053c8b026c2057623e8f609300ebd587b1ad84b6fc561a1a9a78143d38bd6367"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s07an01.csv.gz",
+          "sha256": "b5153403d22630be2848f949c90bd75b14ff333648b8586a5e35d013e32d9b78"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t07an01.csv.gz",
+          "sha256": "348da971dbd8c95c300c5b9b8c6b7fc01f6253febc4f8dd28acd08673a67beef"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s07an01.csv.gz",
+          "sha256": "6cf04b898e84dfc0460f38c4e12d3681b747a549d2ec07e2c75b50225689d60d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t07an01.csv.gz",
+          "sha256": "f9e4fa838891ede9d58b94daab12413c842116e61fe24aa86d00612b3cba6157"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s07an01.csv.gz",
+          "sha256": "7e050a6ec9ba071ec4856c30a07fad185017d0d8ddc68af3d7e1d63ddf8fdfa6"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t07an01.csv.gz",
+          "sha256": "45250ab7ef56ca82c57e0a161c7360da1cb9b708c620168b01bad33f8455735b"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s07an01.csv.gz",
+          "sha256": "7631320a21c76d435215176a3f681ca5cfc01377179b6c7928a095e0e86e3fa3"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t07an01.csv.gz",
+          "sha256": "b863d797dc423819cdb7994473a7c1e342a3629a05822fcb8f2fd7ae4ce8a672"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s07an01.csv.gz",
+          "sha256": "062b06cc63f65eb1cc7c5b7130a4d484b70d5e983b336cd733c2f63c3dd62406"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t07an01.csv.gz",
+          "sha256": "d2ceb3757355f1ff02954c1a3caf4791059de94972ddce53dfd15d5a8f348aa9"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s07an01.csv.gz",
+          "sha256": "aba341dac1ee2b96e27844cd6bec4d65b4075d98894b409521e393bb82b87d17"
+        }
+      ]
+    },
+    "8": {
+      "files": {
+        "0": {
+          "file": "08-0.bin",
+          "sha256": "370002387adfc73f17b92d4c90057a12e214b37a961239d246137748288873ee"
+        },
+        "100": {
+          "file": "08-100.bin",
+          "sha256": "d0a9bf24fb56b8b0affc6e5e1a169e707c45564ddaceb14b8331bb27fa1c360a"
+        },
+        "500": {
+          "file": "08-500.bin",
+          "sha256": "484da50069aa5c8dcdbe6f66e9f1152fb5211a79513567e8eeb436cfae72a1b2"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t08an01.csv.gz",
+          "sha256": "f24456069bb5063262d0abc768afb0a6da2296b367605631cfd58681f0a2ebde"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s08an01.csv.gz",
+          "sha256": "867bbd0e4dceb9ca3632af1d991fbae29428e9b2ea76d0df6076713a12b8c7cf"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t08an01.csv.gz",
+          "sha256": "159db273f1d0039058f1c87a073a3bd9d62ebad6d39f99b4b856084206b52408"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s08an01.csv.gz",
+          "sha256": "8cb9582396bd80bf6273768c188472443339178ed23a4bc9c83eb7ec78b6b425"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t08an01.csv.gz",
+          "sha256": "dbe6c9fffed211b1da317888cac202c7f62bb80ab179ad74cf06439608502c5a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s08an01.csv.gz",
+          "sha256": "6c586093c0275f9d108c272cc696eb9a4ef6b6abd2d5de809a2ea83c002d249a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t08an01.csv.gz",
+          "sha256": "93779bbc9dc364c5ddfe3133e20d15a91aee14bd62189f4a6bdcdfa5b018e7bb"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s08an01.csv.gz",
+          "sha256": "2c0859868bfa8dca51895d4055e3a8abd6644a2e52cb1c473f2d1cc752cab39f"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t08an01.csv.gz",
+          "sha256": "72359d548d1837c54696e9f360f5b958b440234362cc4aa603468fd5daba1be6"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s08an01.csv.gz",
+          "sha256": "188efdb400871df86c4c9e5cb8584f6f18041f36242529c6750f7fcd6aef95fd"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t08an01.csv.gz",
+          "sha256": "c5551b283e4a95db322740cdeeaa426ff7ec1c45c2d033628584c196e109f867"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s08an01.csv.gz",
+          "sha256": "564cbb8d7440cfca24e620680d4594d2b2ecebafd74810aabc67a509f75a0a53"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t08an01.csv.gz",
+          "sha256": "0dc5e919064be1680f9040d9f94ecb09f495d5675d9d5af760e463eeb5f71940"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s08an01.csv.gz",
+          "sha256": "8be14c00d30f6c7a8b5b4b17602b1ac602ace85098c5ff1d800bd5a19f382e04"
+        }
+      ]
+    },
+    "9": {
+      "files": {
+        "0": {
+          "file": "09-0.bin",
+          "sha256": "70e57b8ffb83bc7d62a0a6729302beb836816d9c37ad17a73548e7e412b3ee4f"
+        },
+        "100": {
+          "file": "09-100.bin",
+          "sha256": "5950a5a0be3bcc27cce4aa0c21a0b65aeb427a4b86005f02d9512475a3348807"
+        },
+        "500": {
+          "file": "09-500.bin",
+          "sha256": "fad49344a3c0e2bf26aeb8517785fd83565bd129b2de1c1c7468c4363af2fdb7"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t09an01.csv.gz",
+          "sha256": "fdb5c44392c1b1f3f12e90e539f407da62c9aaceb2dd3910f31357b7b0471abd"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s09an01.csv.gz",
+          "sha256": "87a311fd9f2a7e2e84293e54f17437cee95159ddb08a4b56ed77f88133934753"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t09an01.csv.gz",
+          "sha256": "82c2aae4a21bed3d1ff143266b809ebff4577f24a14d6d13124e90f87911f3e9"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s09an01.csv.gz",
+          "sha256": "a022e56c8f55d947fe64715e49277e42afa650551ce4f0881c22ed5db1acb6b9"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t09an01.csv.gz",
+          "sha256": "a65dafea3a8323d4945dbba92594f5c0da1ad8d5e5675af058d4016031b26ee7"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s09an01.csv.gz",
+          "sha256": "69276a74bd0d102eab19cfecdd5a0a38908d17cc88c349d33dde386e6aaaa659"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t09an01.csv.gz",
+          "sha256": "ef620f6c18059e23636581e8c5e42d56393ed4bfe0c5013bebc43c1ccea82c9d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s09an01.csv.gz",
+          "sha256": "9bb85ebcedb2d86ef6d7cfa477b5553546cb6f8699d69c3413031b7ea697c931"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t09an01.csv.gz",
+          "sha256": "aea85b9652aee096d07b2868e847e42c29b79d85dda271a0f37822c934a52a27"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s09an01.csv.gz",
+          "sha256": "e8f214c1a9f22736d1f4d8d7094c1609b1e4a185b0acacadc9142302ff8971b1"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t09an01.csv.gz",
+          "sha256": "4ed3fa924a8668171c96316b10c497722696fd371ac2b5b3a420578dd889b7a3"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s09an01.csv.gz",
+          "sha256": "4744f3e525bd68275a7e1255f09cca724ab841f073f226ec521ffb23466881ba"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t09an01.csv.gz",
+          "sha256": "9856c6119db1863487c481117f9d2547454f167a43e06da8130fb50e359f3f75"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s09an01.csv.gz",
+          "sha256": "2e1463ef55c75118744a5565a101e96bbeb0abcf95694a45198fde42a534bdf0"
+        }
+      ]
+    },
+    "10": {
+      "files": {
+        "0": {
+          "file": "10-0.bin",
+          "sha256": "4cf0545b210b7db4842f7ba2bb820e4499b70cafcb1288583982536bbe52a0f2"
+        },
+        "100": {
+          "file": "10-100.bin",
+          "sha256": "872aeb8a53042a96c414fa9fc0244d5ed6215e0ece6f151c2679179e4aafb5da"
+        },
+        "500": {
+          "file": "10-500.bin",
+          "sha256": "ec40468cd1c0978b062b196610d52253582f19ea705721b8306a3e69aa4d2fdd"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t10an01.csv.gz",
+          "sha256": "59102a24ee27e983ef04a36a28429330955b03970286e791b1a53bf239cc2abc"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s10an01.csv.gz",
+          "sha256": "1961261c8c083d59ce149aaf5e5f6ccb29a6390c9bf97ee43894ab18fb5b03e4"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t10an01.csv.gz",
+          "sha256": "3a682cc0152b91bf3db6bf9ced707a135beceedd8ba75a3e65ab5573e4c14b9a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s10an01.csv.gz",
+          "sha256": "7105201eae3ad4bf33b5ea27e6e4d0fbccdd35ea3def8bbf8ef7fe726f783af5"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t10an01.csv.gz",
+          "sha256": "c4c550448ab518e2af41f088dba4aae32e7e8755c603d8deaef76bba564a4585"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s10an01.csv.gz",
+          "sha256": "73b74cd7d1bdc8a79f24c3ae2672d235cdb45edf7ffca1f5d75ea89489cd8dd2"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t10an01.csv.gz",
+          "sha256": "c0cea9e1397156d01f072eb4a111b0f69d36f0c15dd3e87cd11444c72aee05a6"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s10an01.csv.gz",
+          "sha256": "08a947c7087fff19115c81b1dfdbb45c0aadae299785966053cf936d45d2d31a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t10an01.csv.gz",
+          "sha256": "19c90ea114f8b6bd3cc676975a04a91bfbac942e69eea91fdecf1fd2ce98ef66"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s10an01.csv.gz",
+          "sha256": "d6acf130ddbfc5821c1b6b3392d6ef334de89744119ad06e7e1f2934cefc0042"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t10an01.csv.gz",
+          "sha256": "940775566f2a1a8894bf71f6009017684bb36a66409cab9387c5a97ff92d4596"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s10an01.csv.gz",
+          "sha256": "98956cadbda52f0a6bb87c1590ad06734aef8beaeca958e82763426ce0fae711"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t10an01.csv.gz",
+          "sha256": "9b95e770e3163fdef435093ebf0885abaaa6862f58a07521e04ce1f3aab220f0"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s10an01.csv.gz",
+          "sha256": "722fb75117748845ec16e748d549ff628364643cb1a1895c9739ff8d5534d654"
+        }
+      ]
+    },
+    "11": {
+      "files": {
+        "0": {
+          "file": "11-0.bin",
+          "sha256": "ff1b8d83dd9c2ed042ac4dfa59907fce5916dc5d8942db1c5fd06da38871a4dc"
+        },
+        "100": {
+          "file": "11-100.bin",
+          "sha256": "ab5167275c1f637d253a3504143b5c291ebc55f2486c555d52524582caf974b3"
+        },
+        "500": {
+          "file": "11-500.bin",
+          "sha256": "7cdb5dc7ecb95d99b1fb8b1e9eec930c2d43b0eeab1c8ac41fb65966fa44d89f"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t11an01.csv.gz",
+          "sha256": "86a43b622c5a6a77ef81dde23be522e36b9300831a5f7dbde46360cbd3e458dc"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s11an01.csv.gz",
+          "sha256": "ec1f13d6de23bfbc8fd37359a82426c92e924b2b39b8344c8b73bada08125fa0"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t11an01.csv.gz",
+          "sha256": "e096a3715b6b8cbeb67d07644a128a0d6cab9182adc821c9b65109330993dcd9"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s11an01.csv.gz",
+          "sha256": "7084599c0fbb5b3ff96a14bbc042a76e4ab381fc68d80da89b789d1ba21b8ab0"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t11an01.csv.gz",
+          "sha256": "0180e5893d8b1d7bee152252cd27918f49a9d11d3fdcd928cd1f64bc832b8b46"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s11an01.csv.gz",
+          "sha256": "f8634eb126876c3ddaec5a05d048395806c4fd1e82301a62761d6c0017221697"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t11an01.csv.gz",
+          "sha256": "376e2e1b2a7f3cb5533f1d1265a65ef44d2dca683a533817cfaee3fce19094e0"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s11an01.csv.gz",
+          "sha256": "ac2d61a28b6865cbee19d0d89d3adc44102ec7227f32d4f9d93af82e2a7788bf"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t11an01.csv.gz",
+          "sha256": "b8d1e78977fc26737b78c9eb5b4c915e52678f9df4d6de53a1fa2645382fada4"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s11an01.csv.gz",
+          "sha256": "7a6c4d6e16525cf17e3a4a2a00bd3cff3b29b98c2b393ec8470696a76fd6453a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t11an01.csv.gz",
+          "sha256": "be1142746e0ab24ee5e66dbc830dbe349c47e38044ee59fe5061819a64d0e187"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s11an01.csv.gz",
+          "sha256": "7e99df6fa7d88385adeef30c8682be2697425db6ab24477c9385c7e1cfc2ec68"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t11an01.csv.gz",
+          "sha256": "8ac79f3b058168d934f5d9f3b9e66e928529521738138ac1c7e360c138842297"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s11an01.csv.gz",
+          "sha256": "f59c7917008c37d91788863be61f4d21b21abd8d9506ba903b9da4d6da7c3f60"
+        }
+      ]
+    },
+    "12": {
+      "files": {
+        "0": {
+          "file": "12-0.bin",
+          "sha256": "4a4c0fff2c7980b9de846ef9dd3aaf7155b5f2d8a8d6c49b8ef883513c8e64b8"
+        },
+        "100": {
+          "file": "12-100.bin",
+          "sha256": "682a9b5739d34dc84178b16727363e904a00a05b6b1316a47abde24acbae7d11"
+        },
+        "500": {
+          "file": "12-500.bin",
+          "sha256": "30c09d16eeabb1555b9ce8545e46cf1f06240c34dfca7cfa06aea58484e3bcc2"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/5564/1.00/woa23_5564_t12an01.csv.gz",
+          "sha256": "3b4f237a941b31418d29133e01db3d8f97f022df0787690da7670faeb8c7c21a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/5564/1.00/woa23_5564_s12an01.csv.gz",
+          "sha256": "a16b5591eca8bfbab0f8d01162ecbd601a2fe6dc057270274635d2555d9c52f1"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/6574/1.00/woa23_6574_t12an01.csv.gz",
+          "sha256": "e0efb990e0d8ca05fe2b4629526fe01e64529e9729798277ccfe61f386ffb7ca"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/6574/1.00/woa23_6574_s12an01.csv.gz",
+          "sha256": "e507812bd491e9ab313305e516b9af8da669ba660174080e15cabe57bdd762b8"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t12an01.csv.gz",
+          "sha256": "19e2ce236b7a57b9558ddcb1f1d7c4ad05d5e2eaa2a3f27abc98d6c93e25dee0"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/7584/1.00/woa23_7584_s12an01.csv.gz",
+          "sha256": "26c672a1bde65059dffa8712f20211335823c1d9643d467a08af071be5ee3c0a"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/8594/1.00/woa23_8594_t12an01.csv.gz",
+          "sha256": "aed0214c6e2289794fa50c3dd34432bc6ca08b694902f99febdf43ed5b671824"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/8594/1.00/woa23_8594_s12an01.csv.gz",
+          "sha256": "46e2c2c778bebe42efba786cc690fb8e9c502f484ffce9d3615c0a58f117c9d2"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/95A4/1.00/woa23_95A4_t12an01.csv.gz",
+          "sha256": "d14ae42b23f8696ba8f8d3036eaa9659602565abf52865ae81ba35146d8a0036"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/95A4/1.00/woa23_95A4_s12an01.csv.gz",
+          "sha256": "75cd1b4975e7114dad2a9e61c79e768ad1d8d872d631a76e09ca81d4c483891b"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/A5B4/1.00/woa23_A5B4_t12an01.csv.gz",
+          "sha256": "586d8318f6aed564468db0c2373f6e287a6d54e360cadaf94c662ec8cf3cfc84"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/A5B4/1.00/woa23_A5B4_s12an01.csv.gz",
+          "sha256": "f052f98560b1ecaf9a44539a97d035f230c45b1ccbf8818eaeaa0ad803a1c87d"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/B5C2/1.00/woa23_B5C2_t12an01.csv.gz",
+          "sha256": "382653c57fc2e1b0749c0cb8103523443478c7b22faa2c73bcc4ba884070c8a9"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/salinity/csv/B5C2/1.00/woa23_B5C2_s12an01.csv.gz",
+          "sha256": "3cbac67a0e60b746a964fbbb372d87fd0dc896df379b9e189a5729fe4fecd320"
+        }
+      ]
+    }
+  }
+}
