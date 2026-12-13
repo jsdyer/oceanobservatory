@@ -45,6 +45,8 @@ def exercise_history(page, screenshots):
     page.click("#memory-link")
     page.locator("#atlas-temp").filter(has_text="+2.613").wait_for()
     assert "+0.654" in page.inner_text("#atlas-salt")
+    bounds=page.locator("#atlas-map").bounding_box()
+    assert abs(bounds["width"]-2*bounds["height"])<1
     assert "1955" in page.inner_text("#atlas-where")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=str(screenshots / "history-mobile.png"), full_page=True)

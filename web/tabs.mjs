@@ -2,7 +2,7 @@
 const views = {
   canada: "./app.mjs?v=2",
   world: "./world.mjs",
-  memory: "./atlas.mjs",
+  memory: "./atlas.mjs?v=2",
   waves: "./waves.mjs",
 };
 const link = id => document.getElementById(id + "-link");

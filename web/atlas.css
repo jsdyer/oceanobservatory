@@ -18,7 +18,7 @@
 .atlas-panels small { display:block; color:#c7deea; margin-top:.45rem; font-size:.82rem; line-height:1.43; }
 #atlas-frame { position:relative; overflow:hidden; margin-top:.5rem; }
 #atlas-map, #atlas-chart { margin:0; border:0; }
-#atlas-map { cursor:crosshair; image-rendering:pixelated; }
+#atlas-map { height:auto; aspect-ratio:2; cursor:crosshair; image-rendering:pixelated; }
 #atlas-chart { height:clamp(12rem,22vw,16rem); }
 #atlas-marker { position:absolute; width:13px; height:13px; border-radius:100%; background:#10364d; border:2px solid white; transform:translate(-50%,-50%); pointer-events:none; box-shadow:0 0 0 2px #092136; }
 #atlas-legend { margin-top:.5rem; }

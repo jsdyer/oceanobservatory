@@ -206,7 +206,7 @@ function render() {
   const missing=difference(values[field][start],values[field][end])===null;
   const summary=coordinate(point)+" · "+periodName()+" · "+periods[start]+" to "+periods[end];
   el("where").textContent=summary+(missing?" · No pair here. Try a shallower depth or move offshore.":"");
-  el("chart-label").textContent=name()+units()+" · period starting in";
+  el("chart-label").textContent=name()+units()+" · period start year";
   drawMap();
   drawChart();
   const sources=manifest.months[month].sources;
