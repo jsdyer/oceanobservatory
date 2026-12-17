@@ -1,7 +1,7 @@
 {
   "id": "oceanobservatory",
   "title": "Ocean Observatory",
-  "description": "Explore Canadian sensors, compare ocean temperature and salinity since 1955, map recent conditions or check offshore wave forecasts.",
+  "description": "Explore Canadian sensors, map microplastic samples, compare ocean climate since 1955 and check recent conditions or wave forecasts.",
   "category": "explorers",
   "tags": [
     "ocean",
@@ -25,7 +25,10 @@
     "wave forecasts",
     "ocean history",
     "World Ocean Atlas",
-    "ocean climate"
+    "ocean climate",
+    "microplastics",
+    "Nurdle Patrol",
+    "marine debris"
   ],
   "icon": "map",
   "url": "/oceanobservatory/",
@@ -34,6 +37,6 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Ocean Networks Canada readings, NOAA World Ocean Atlas 1955–2022 means, recent Copernicus Marine monthly estimates and NOAA wave forecasts via Open-Meteo."
+    "detail": "Ocean Networks Canada readings, NOAA climate means, 1972–2026 marine microplastic samples, Copernicus Marine monthly estimates and NOAA waves via Open-Meteo."
   }
 }

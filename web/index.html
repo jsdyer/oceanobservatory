@@ -7,7 +7,8 @@
   <title>Ocean Observatory · Ocean maps since 1955, sensors and wave forecasts · CoolCode</title>
   <link rel="stylesheet" href="./style.css?v=4">
   <link rel="stylesheet" href="./atlas.css?v=2">
-  <script type="module" src="./tabs.mjs?v=4"></script>
+  <link rel="stylesheet" href="./plastics.css">
+  <script type="module" src="./tabs.mjs?v=5"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -19,6 +20,7 @@
       <a id="world-link" href="?view=world">World ocean</a>
       <a id="memory-link" href="?view=memory">Ocean history</a>
       <a id="waves-link" href="?view=waves">Wave forecasts</a>
+      <a id="plastics-link" href="?view=plastics">Microplastic Atlas</a>
     </nav>
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
@@ -165,6 +167,7 @@
           <small>Enter negative values for south or west. Each point snaps to the centre of a 1° cell. The page URL includes your selected cell. Calculations run in your browser.</small>
           <div class="actions">
             <a id="atlas-share">Link to this comparison</a>
+            <a id="atlas-plastics">Check this 1° cell for microplastic samples</a>
             <button id="atlas-csv" type="button">Download CSV</button>
           </div>
           <details id="atlas-table">
@@ -256,6 +259,73 @@
       <aside aria-label="Wave forecast source">
         <p>For exploration only. Coastal detail can be lost in the 0.25° grid. Use official marine forecasts and warnings for navigation.</p>
         <p><a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/#GFSwave" referrerpolicy="no-referrer">NOAA NCEP GFS Wave</a> via the <a href="https://open-meteo.com/en/docs/marine-weather-api" referrerpolicy="no-referrer">Open-Meteo Marine API</a> · <a href="https://creativecommons.org/licenses/by/4.0/" referrerpolicy="no-referrer">CC BY 4.0</a>. CoolCode pairs the hourly values, plots them and calculates differences. The source fields are wave_height, wave_period and wave_direction.</p>
+      </aside>
+    </div>
+    <div id="plastics" hidden>
+      <section aria-labelledby="mp-title">
+        <h2 id="mp-title">Where did people sample for plastic?</h2>
+        <p>Each gold dot marks a collection site, including samples with a zero result. Blank areas have no matching records. Dense clusters can mean more sampling visits.</p>
+        <p id="mp-status" role="status">Opening the saved NOAA observations…</p>
+        <button id="mp-retry" hidden>Try loading again</button>
+        <div id="mp-ready" hidden>
+          <div class="mp-presets">
+            <span>Explore</span>
+            <button id="mp-nova">Off Nova Scotia</button>
+            <button id="mp-canada">Canadian pellet surveys</button>
+            <button id="mp-arctic">Below the Arctic surface</button>
+          </div>
+          <div class="mp-tools">
+            <label>Sample type<select id="mp-group"></select></label>
+            <label>Ocean or country<select id="mp-area"></select></label>
+            <label>Year<select id="mp-year"></select></label>
+            <label>Method<select id="mp-method"></select></label>
+          </div>
+          <div class="mp-bar">
+            <strong id="mp-count" aria-live="polite"></strong>
+            <button id="mp-reset">Clear filters</button>
+          </div>
+          <p id="mp-cell" hidden></p>
+          <p id="mp-warning" role="status"></p>
+          <p id="mp-empty" hidden>No matching observations. Change sample type or clear the filters to see more sites.</p>
+          <div id="mp-results">
+            <div class="mp-layout">
+              <div>
+                <canvas id="mp-map" width="1000" height="500" role="img" aria-labelledby="mp-count" aria-describedby="mp-key"></canvas>
+                <div class="mp-bar"><button id="mp-zoom" aria-pressed="false">Zoom to sample</button><small id="mp-scale"></small></div>
+                <small id="mp-key">The white ring marks your sample. Tap a dot or <a href="#mp-browse">browse the list</a> to see visits that overlap. Colours show selection only.</small>
+                <p id="mp-note" role="status"></p>
+              </div>
+              <article id="mp-pick" aria-live="polite">
+                <strong id="mp-day"></strong>
+                <h3 id="mp-place"></h3>
+                <span id="mp-coords"></span>
+                <p id="mp-reading"></p>
+                <div id="mp-methods"></div>
+                <p><a id="mp-study" referrerpolicy="no-referrer"></a><br><small id="mp-id"></small></p>
+                <a id="mp-history"></a>
+                <small id="mp-pair"></small>
+              </article>
+            </div>
+            <div class="mp-bar">
+              <a id="mp-share">Link to this sample</a>
+              <button id="mp-csv">Download filtered CSV</button>
+            </div>
+            <h3 id="mp-browse">Browse observations</h3>
+            <div id="mp-list"></div>
+            <div class="mp-bar">
+              <button id="mp-prev">Previous</button>
+              <span id="mp-page" aria-live="polite"></span>
+              <button id="mp-next">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="Microplastic Atlas sources">
+        <strong>How to read these results</strong>
+        <p>Mesh size and collection methods affect which particles a survey can find. Compare individual samples using the same method, depth and units. Zero means none reported in that sample. These records cannot establish a trend or water safety.</p>
+        <p>Country filters use NOAA’s labels. Most offshore sites have only an ocean label. Filters and the selected sample appear in your URL. Filtering, mapping and CSV export run locally.</p>
+        <p id="mp-source"></p>
+        <p>Nyadjro et al. (2025), <a href="https://doi.org/10.25921/v8gj-k896" referrerpolicy="no-referrer">NOAA NCEI Global Marine Microplastics Harmonized Database</a>, accession 0306475 · <a href="https://marinemicroplastics-noaa.hub.arcgis.com/pages/web-map" referrerpolicy="no-referrer">NOAA map</a> · <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/" referrerpolicy="no-referrer">Natural Earth land</a> and <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-lakes/" referrerpolicy="no-referrer">lakes</a> · <a href="https://www.ncei.noaa.gov/products/world-ocean-atlas" referrerpolicy="no-referrer">World Ocean Atlas 2023</a></p>
       </aside>
     </div>
   </main>

@@ -34,10 +34,62 @@ def main():
                 exercise_world(page, screenshots)
                 exercise_waves(page, screenshots)
                 exercise_history(page, screenshots)
+                exercise_plastics(page, screenshots)
                 assert not errors, errors
                 browser.close()
         finally:
             server.shutdown()
+
+
+def exercise_plastics(page, screenshots):
+    page.set_viewport_size({"width":390, "height":844})
+    page.click("#plastics-link")
+    page.locator("#mp-count").filter(has_text="16,183").wait_for(timeout=8000)
+    assert "0.030111" in page.inner_text("#mp-reading")
+    assert "10.214" in page.inner_text("#mp-pair")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#mp-zoom")
+    assert "2° grid" in page.inner_text("#mp-scale")
+    page.click("#mp-map")
+    assert "0276422-0001113" in page.inner_text("#mp-id")
+    page.click("#mp-canada")
+    assert "377 samples" in page.inner_text("#mp-count")
+    assert "157 pellets" in page.inner_text("#mp-reading")
+    assert not page.locator("#mp-history").is_visible()
+    page.click("#mp-next")
+    page.locator("#mp-list button").first.click()
+    saved=page.inner_text("#mp-id")
+    page.reload()
+    page.locator("#mp-ready").wait_for()
+    assert saved==page.inner_text("#mp-id")
+    with page.expect_download() as download:
+        page.click("#mp-csv")
+    import csv
+    with download.value.path().open() as f:
+        rows=list(csv.reader(f))
+    assert len(rows)==378 and all(len(r)==len(rows[0]) for r in rows)
+    assert all(r[6]=="pieces/10 mins" and r[15]=="Canada" for r in rows[1:])
+    page.click("#mp-nova")
+    page.click("#mp-history")
+    page.locator("#atlas-where").filter(has_text="May").wait_for()
+    assert "42.5° N" in page.inner_text("#atlas-where")
+    page.click("#atlas-plastics")
+    page.locator("#mp-cell").filter(has_text="63.5° W").wait_for()
+    page.click("#mp-reset")
+    page.select_option("#mp-group","Ocean Sediment")
+    assert "kg dry weight" in page.inner_text("#mp-reading")
+    page.screenshot(path=str(screenshots/"plastics-mobile.png"),full_page=True)
+    page.set_viewport_size({"width":1200,"height":900})
+    page.click("#mp-arctic")
+    assert "Arctic Ocean" in page.inner_text("#mp-place")
+    page.screenshot(path=str(screenshots/"plastics-desktop.png"),full_page=True)
+    page.route("**/plastics/records.gz",lambda route:route.fulfill(body="bad data"))
+    page.reload()
+    page.locator("#mp-retry").wait_for()
+    assert not page.locator("#mp-ready").is_visible()
+    page.unroute("**/plastics/records.gz")
+    page.click("#mp-retry")
+    page.locator("#mp-ready").wait_for()
 
 
 def exercise_history(page, screenshots):

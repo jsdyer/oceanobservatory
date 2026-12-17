@@ -193,6 +193,7 @@ function render() {
   el("lon").value=point.lon;
   const url=stateURL(state);
   el("share").href=url;
+  el("plastics").href="?view=plastics&cell="+point.index;
   if(!document.getElementById("memory").hidden) history.replaceState(null,"",url);
   if(!data) return;
   const values=[series(data,point.index,0),series(data,point.index,1)];

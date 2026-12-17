@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "checked": "2026-12-17",
+  "edition": "2026-11-05",
+  "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Hub_Microplastics_Replace/FeatureServer/0",
+  "doi": "https://doi.org/10.25921/v8gj-k896",
+  "sha256": "b28c0ffe8bd345dfcf8e73fcbbbad8f129690a8bbf8de9735b01a24ba17c7f1f",
+  "count": 29076,
+  "groups": {
+    "Beach": 893,
+    "Nurdle Patrol": 10615,
+    "Ocean Sediment": 580,
+    "Ocean Subsurface": 805,
+    "Ocean Surface": 16183
+  },
+  "first": "1972-04-20",
+  "last": "2026-04-28",
+  "accessions": 96,
+  "methods": 39,
+  "zeros": 7150,
+  "canadian_pellets": 377
+}

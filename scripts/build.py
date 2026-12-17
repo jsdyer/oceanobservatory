@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from search_metadata import add_search_metadata
 from profiles import publish_profiles
+from plastics import validate as validate_plastics
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -117,6 +118,8 @@ def build(root=ROOT):
     web = root / "web"
     if web.is_symlink() or any(p.is_symlink() for p in web.rglob("*")):
         raise ValueError("web/ must not contain symlinks")
+    if tool["id"] == "oceanobservatory":
+        validate_plastics(web / "data/plastics")
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
