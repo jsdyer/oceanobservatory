@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from search_metadata import add_search_metadata
 from profiles import publish_profiles
+from layers import inject as inject_layers
 from plastics import validate as validate_plastics
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,6 +128,8 @@ def build(root=ROOT):
         page = index.read_text(encoding="utf-8")
         if (stage / "data/world/index.json").is_file():
             page = page.replace('id="world" hidden', 'id="world" data-archive hidden')
+        if (stage / "data/atlas/index.json").is_file() and "<!-- layers-data -->" in page:
+            page = inject_layers(page, stage / "data/atlas")
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"

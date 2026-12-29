@@ -1,0 +1,72 @@
+#main{padding-block:.65rem}
+#main h1{font-size:clamp(1.32rem,5vw,2.5rem);margin:.24rem 0 .4rem}
+#main .views{margin-top:.45rem}
+.canada-links,.depth-actions,.layer-mean{display:flex;align-items:center;gap:.4rem;justify-content:space-between}
+.canada-links{font-weight:650;padding:.5rem 0;color:var(--sea)}
+#layers,#readings,#memory{scroll-margin-top:3.4rem}
+#layers{margin:0 auto 1rem;padding:clamp(.7rem,2vw,1.45rem);border:1px solid #376d87;
+ background:linear-gradient(175deg,#073349,#102237);color:#edfaff;font-variant-numeric:tabular-nums}
+#layers select{min-width:0;width:100%;padding:.38rem .42rem;font:650 1rem/1.15 system-ui,sans-serif;border-radius:.45rem;border:1px solid #84b1bd;background:#f4fbfc;color:#102b41;text-overflow:ellipsis}
+.depth-controls,.depth-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.82rem}
+.depth-controls label{font-size:.92rem;font-weight:550;display:flex;flex-direction:column;justify-content:space-between;gap:.28rem;margin:0}
+#layer-head{margin:.68rem 0;font-size:clamp(1.12rem,3vw,1.65rem);line-height:1.24;letter-spacing:-.02em}
+.depth-pair>div{min-width:0;background:#091c30;border-radius:.55rem;overflow:hidden}
+#layers .depth-pair select{background:#183e57;color:#fff;border:1px solid #8bb2ca;cursor:pointer}
+#layers :focus-visible{outline:3px solid #f1b548;outline-offset:-3px}
+.level{display:flex;align-items:center;justify-content:space-between;gap:.12rem;padding:.65rem .85rem;color:#f8fcff;background:#2b4455;text-decoration:none}
+.level.warm{background:#fdd398;color:#512809}
+.level.cool{background:#98e3f2;color:#083456}
+.level:hover strong{text-decoration:underline}
+.level strong{font-size:1.45rem;letter-spacing:-.03em;white-space:nowrap}
+.level span{font-size:.95rem;font-weight:600}
+.level+b{display:block;padding:.52rem;text-align:center;font-size:1.1rem}
+#layers .layer-mean{margin:.52rem 0 0;color:#cbe8ef;font-size:.9rem;justify-content:flex-start;gap:.7rem}
+#layers #layer-years{width:auto;background:transparent;color:#fff;font-size:.94rem}
+#layers #layer-years option{background:#163c56}
+.depth-actions{margin:.4rem 0;font-weight:650}
+.depth-actions a{color:#a4ecea}
+#layers details{margin:.45rem 0 0;border-top:1px solid #486577;padding-top:.48rem;font-size:.92rem}
+#layers summary{cursor:pointer}
+#layers caption{text-align:left}
+#layers th,#layers td{padding:.5rem .23rem}
+#layers th+th,#layers td{text-align:right}
+#readings{margin-bottom:.42rem}
+@media(min-width:50rem){
+ #layer-view{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);align-items:center;column-gap:1.8rem}
+ #layer-head{grid-area:1/1}
+ .depth-controls{grid-area:2/1;display:flex;flex-direction:column;gap:.45rem}
+ .depth-pair{grid-area:1/2/4}
+ .depth-actions{grid-area:4/2}
+ #layers .layer-mean{grid-area:4/1;line-height:1.2}
+ #layers details{grid-column:1/-1}
+}
+@media(max-width:49.99rem){
+ .level{flex-direction:column;align-items:flex-start;padding:.4rem .75rem;line-height:1.24}
+ .level span{font-size:.84rem}
+ .level+b{font-size:clamp(.82rem,3.4vw,1rem);padding:.48rem 0}
+ .depth-controls,.depth-pair{gap:.5rem}
+ .canada-links,.depth-actions,#layers summary{font-size:.88rem}
+ .depth-controls label{font-size:.81rem;line-height:1.2}
+ #layers .layer-mean{justify-content:space-between;line-height:1.3}
+ #layers select{padding:.25rem;font-size:.94rem}
+ #layers button{padding-inline:.55rem}
+ #layers table{font-size:.8rem}
+ #main .views{display:flex;flex-wrap:wrap;gap:0}
+ #main .views a{flex:1 0 auto;font-size:.84rem;padding:.38rem .4rem;justify-content:center}
+}
+@media(max-width:355px){
+ #layers{padding:.55rem}
+ #layers select{font-size:.84rem}
+ .canada-links{font-size:.79rem}
+ .level{padding:.4rem}
+ .level strong{font-size:1.25rem}
+ .depth-controls label{font-size:.72rem}
+}
+#layer-years{flex-shrink:0}
+.depth-controls{grid-template-columns:1.12fr 1fr}
+@media(max-width:375px){
+ .depth-controls{grid-template-columns:minmax(0,1.34fr) minmax(0,1fr)}
+ .depth-controls label{font-size:.8rem}
+ #layers .layer-mean{font-size:.85rem}
+ #layers .depth-actions{font-size:.8rem}
+}

@@ -1,7 +1,7 @@
 {
   "id": "oceanobservatory",
   "title": "Ocean Observatory",
-  "description": "Explore Canadian sensors, map microplastic samples, compare ocean climate since 1955 and check recent conditions or wave forecasts.",
+  "description": "Compare surface and deep water temperatures off Canada. Explore oxygen sensors, microplastic samples, climate maps and waves.",
   "category": "explorers",
   "tags": [
     "ocean",
@@ -28,7 +28,11 @@
     "ocean climate",
     "microplastics",
     "Nurdle Patrol",
-    "marine debris"
+    "marine debris",
+    "ocean layers",
+    "warmer water",
+    "Beaufort Sea",
+    "Nova Scotia ocean temperature"
   ],
   "icon": "map",
   "url": "/oceanobservatory/",

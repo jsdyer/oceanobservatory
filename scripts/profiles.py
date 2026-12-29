@@ -21,7 +21,7 @@ def publish_profiles(stage, tool):
             continue
         first, last = oxygen[0][0][:10], oxygen[-1][0][:10]
         low_time, low_value = min(oxygen, key=lambda value: value[1])
-        _, high_value = max(oxygen, key=lambda value: value[1])
+        high_time, high_value = max(oxygen, key=lambda value: value[1])
         site, depth = deployment["name"], f'{deployment["depth"]:g}'
         title = f"Dissolved oxygen at {site}, {depth} m depth ({first})"
         intro = (f"The saved {site} sample contains {len(oxygen):,} corrected oxygen readings from {first} to {last} UTC. "
@@ -30,7 +30,11 @@ def publish_profiles(stage, tool):
         for timestamp, value in oxygen:
             days[timestamp[:10]].append(value)
         rows = ((date, len(values), display(min(values)), display(mean(values)), display(max(values))) for date, values in sorted(days.items()))
-        body = table("Corrected dissolved oxygen by date", ("Date UTC", "Readings", "Min mL/L", "Sample mean mL/L", "Max mL/L"), rows)
+        def observation(when, label, value):
+            params = urlencode(dict(series=deployment['id'], date=when[:10], at=when))
+            return link(tool['url'] + '?' + params + '#inspect', f'{label} · {display(value)} mL/L · {when[:10]} at {when[11:19]} UTC')
+        body = '<p>' + observation(low_time, 'Lowest', low_value) + '<br>' + observation(high_time, 'Highest', high_value) + '</p>'
+        body += table("Corrected dissolved oxygen by date", ("Date UTC", "Readings", "Min mL/L", "Sample mean mL/L", "Max mL/L"), rows)
         if deployment["minutes"]:
             body += (f'<p>The sample keeps the first row in each occupied {deployment["minutes"]}-minute UTC interval '
                      f'from {deployment["sourceRows"]:,} source rows. Short peaks can be missed. The mean weights each saved reading equally.</p>')

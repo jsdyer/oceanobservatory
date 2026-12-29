@@ -27,6 +27,7 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/{ROOT.name}/")
                 page.locator("#calculator").wait_for()
+                exercise_layers(page)
                 exercise(page)
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
@@ -39,6 +40,34 @@ def main():
                 browser.close()
         finally:
             server.shutdown()
+
+
+def exercise_layers(page):
+    root = page.url
+    page.set_viewport_size({"width":320,"height":844})
+    page.wait_for_selector("#layer-view")
+    assert "4.5°C warmer" in page.inner_text("#profile-a")
+    assert "9.1°C cooler" in page.inner_text("#profile-b")
+    assert page.locator("#layer-link").bounding_box()["y"] < 740
+    page.press("#layer-next","Enter")
+    assert "Beaufort" in page.locator("#layer-site option:checked").inner_text()
+    assert page.input_value("#layer-depth") == "500"
+    assert "2.3°C warmer" in page.inner_text("#profile-a")
+    page.select_option("#layer-a","1")
+    page.reload()
+    page.wait_for_selector("#layer-view")
+    assert page.input_value("#layer-a") == "1"
+    page.select_option("#layer-site","breton")
+    assert "No comparison" in page.inner_text("#profile-a")
+    page.click("#layers summary")
+    assert page.locator("#layer-rows tr").count() == 12
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.select_option("#layer-depth","100")
+    page.click("#profile-b a:last-of-type")
+    page.locator("#atlas-where").filter(has_text="August · 100 m").wait_for()
+    assert "45.5° N" in page.inner_text("#atlas-where")
+    page.goto(root)
+    page.set_viewport_size({"width":390,"height":844})
 
 
 def exercise_plastics(page, screenshots):
